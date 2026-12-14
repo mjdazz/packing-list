@@ -49,6 +49,7 @@ export class TemplateManager {
       accommodation: document.getElementById('accommodation').value,
       beach: document.getElementById('beach').checked,
       sauna: document.getElementById('sauna').checked,
+      gym: document.getElementById('gym').checked,
       hiking: document.getElementById('hiking').checked,
       climbing: document.getElementById('climbing').checked,
       abroad: document.getElementById('abroad').checked,

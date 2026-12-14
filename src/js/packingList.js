@@ -1,5 +1,5 @@
 // Packing list generation logic
-import { translations } from './i18n.js';
+import { translations, pluralKeys } from './i18n.js';
 
 export function generatePackingList(formData, customItemsManager = null) {
   const {
@@ -7,6 +7,7 @@ export function generatePackingList(formData, customItemsManager = null) {
     weather,
     beach,
     sauna,
+    gym,
     hiking,
     climbing,
     abroad,
@@ -26,33 +27,33 @@ export function generatePackingList(formData, customItemsManager = null) {
     // Get translated item name
     let translatedName = translations[lang]?.[itemKey] || itemKey;
 
-    // Handle pluralization for quantities > 1
+    // Handle pluralization for quantities > 1. The previous rule derived the
+    // plural key as `key + 's'` (or y -> ies), which could never reach an
+    // authored plural like `pairsOfShorts`; the y -> ies branch was dead too,
+    // since the only y-key is always quantity 1.
     if (quantity > 1) {
-      // Check if there's a plural form available
-      const pluralKey = itemKey.endsWith('y') ?
-        itemKey.slice(0, -1) + 'ies' :
-        itemKey + 's';
-
+      const pluralKey = pluralKeys[itemKey] || `${itemKey}s`;
       if (translations[lang]?.[pluralKey]) {
         translatedName = translations[lang][pluralKey];
-      } else if (translations[lang]?.[itemKey + 's']) {
-        translatedName = translations[lang][itemKey + 's'];
       }
     }
 
-    // Check if item already exists (case-insensitive)
-    const existingItem = items.find(item =>
-      item.name.toLowerCase() === translatedName.toLowerCase()
-    );
+    addResolvedItem(translatedName, quantity, category, { originalKey: itemKey });
+  }
 
-    if (!existingItem) {
-      items.push({
-        name: translatedName,
-        originalKey: itemKey,
-        quantity,
-        category
-      });
-    }
+  /**
+   * Add an already-resolved (untranslated) name, de-duplicating by name.
+   * Shared by addItem and the custom-items pass, which previously pushed
+   * straight onto `items` and so bypassed the duplicate check entirely.
+   */
+  function addResolvedItem(name, quantity, category, extra = {}) {
+    const exists = items.some(
+      item => item.name.toLowerCase() === name.toLowerCase()
+    );
+    if (exists) return false;
+
+    items = [...items, { name, quantity, category, ...extra }];
+    return true;
   }
 
   // Clothing basics - adjust quantities based on washing machine availability
@@ -136,6 +137,20 @@ export function generatePackingList(formData, customItemsManager = null) {
     addItem('saunaHat', 1, 'sauna');
   }
 
+  // Gym items.
+  //
+  // Placed after the sauna block on purpose: saunaTowel and slippers are shared
+  // between the two, and addItem() de-duplicates by resolved name keeping the
+  // first occurrence. Running sauna first means that with both selected those
+  // two stay under Sauna (the more specific context) and Gym contributes only
+  // the sportswear, rather than the list carrying each item twice.
+  if (gym) {
+    addItem('sportswear', 1, 'gym');
+    addItem('sportShoes', 1, 'gym');
+    addItem('saunaTowel', 1, 'gym');
+    addItem('slippers', 1, 'gym');
+  }
+
   // Hiking items
   if (hiking) {
     addItem('hikingBoots', 1, 'hiking');
@@ -185,7 +200,7 @@ export function generatePackingList(formData, customItemsManager = null) {
 
   if (flight) {
     addItem('neckPillow', 1, 'travel');
-    addItem('earplugs', 1, 'accommodation');
+    addItem('earplugs', 1, 'travel');
   }
 
   // Accommodation items
@@ -231,12 +246,8 @@ export function generatePackingList(formData, customItemsManager = null) {
 
   // Add custom items if available
   if (customItemsManager) {
-    const customItems = customItemsManager.getAll();
-    customItems.forEach(customItem => {
-      items.push({
-        name: customItem.name,
-        quantity: customItem.quantity,
-        category: customItem.category,
+    customItemsManager.getAll().forEach(customItem => {
+      addResolvedItem(customItem.name, customItem.quantity, customItem.category, {
         originalKey: `custom_${customItem.id}`,
         isCustom: true
       });
@@ -256,5 +267,6 @@ export const categoryTranslations = {
   'electronics': 'categoryElectronics',
   'travel': 'categoryTravel',
   'accommodation': 'categoryAccommodation',
-  'misc': 'categoryMisc'
+  'misc': 'categoryMisc',
+  'gym': 'categoryGym'
 };
