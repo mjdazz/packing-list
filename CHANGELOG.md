@@ -4,6 +4,34 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **`src/js/validation.js`** — documented in README.md and docs/ARCHITECTURE.md since 2.0
+  but never actually written. Provides `validateNumberInRange`, `validateNights`,
+  `validateRequired`, `isValidCategory`, `validateItemShape`, `validateTemplateShape` and
+  `validateStoredArray`. Its absence was the root cause of the three fixes below.
+
+### 🐛 Fixed
+
+- **Negative night counts reached the generator.** `getFormData()` used
+  `parseInt(value) || 3`, which let `-3` through unchanged while silently rewriting `0`
+  to `3` because `0` is falsy. `min="1"` on the input was never enforced, since the field
+  is read on change rather than submitted. A trip of `-3` nights produced items with
+  negative quantities (hidden by the `quantity > 1` display guard) and
+  `Math.ceil(-3/10) = -0` vests. Nights are now clamped to 1–365.
+- **`customPackingItems` and `packingListTemplates` had no validation at all**, unlike
+  `packingListState`. Their `try/catch` only caught `JSON.parse` throwing — a stored
+  `"null"`, `"{}"` or `"5"` parses successfully and left a non-array, after which
+  `render()` and `addItem()` threw and the feature stayed broken with no recovery path.
+  Both keys now validate their shape on load, repair or drop bad entries, and write back
+  once. This also removes the vector that fed unvalidated `category`/`quantity` values
+  into the markup.
+- **`saveState` threw out of a `setTimeout` callback.** `debouncedSaveState` invoked it
+  from a timer, so the re-thrown `QuotaExceededError` could not be caught by any caller
+  and surfaced as an unhandled exception; the existing toast system was never wired up,
+  as the code comment conceded. The debounced path now reports via `notify.show()` while
+  `saveState` itself still throws for direct callers.
+
 ### 🐛 Fixed
 
 - **The checkmark tick rendered outside its box.** `.checkmark:after` is absolutely

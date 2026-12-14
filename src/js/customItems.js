@@ -1,6 +1,7 @@
 // Custom items management
 import { escapeHtml } from './escapeHtml.js';
 import { t } from './i18n.js';
+import { validateItemShape, validateStoredArray } from './validation.js';
 
 export class CustomItemsManager {
   constructor() {
@@ -9,20 +10,38 @@ export class CustomItemsManager {
 
   loadFromStorage() {
     try {
-      const items = localStorage.getItem('customPackingItems');
-      return items ? JSON.parse(items) : [];
+      const raw = localStorage.getItem('customPackingItems');
+      if (!raw) return [];
+
+      // The try/catch alone only covered JSON.parse throwing: "null", "{}" and
+      // "5" all parse successfully and used to leave a non-array here, after
+      // which render() and addItem() threw and the feature was dead for good.
+      const parsed = JSON.parse(raw);
+      const items = validateStoredArray(parsed, validateItemShape);
+
+      // Write back once if anything was dropped or repaired, so the bad data
+      // does not have to be re-validated on every load.
+      const before = Array.isArray(parsed) ? parsed.length : -1;
+      if (items.length !== before) this.persist(items);
+
+      return items;
     } catch (e) {
       console.error('Error loading custom items:', e);
+      localStorage.removeItem('customPackingItems');
       return [];
     }
   }
 
-  save() {
+  persist(items) {
     try {
-      localStorage.setItem('customPackingItems', JSON.stringify(this.customItems));
+      localStorage.setItem('customPackingItems', JSON.stringify(items));
     } catch (e) {
       console.error('Error saving custom items:', e);
     }
+  }
+
+  save() {
+    this.persist(this.customItems);
   }
 
   addItem(name, quantity, category) {

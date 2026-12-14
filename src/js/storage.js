@@ -1,4 +1,7 @@
 // Storage management with validation
+import { notify } from './notifications.js';
+import { t } from './i18n.js';
+
 const SCHEMA_VERSION = 1;
 
 export function loadSavedState() {
@@ -69,5 +72,19 @@ export function debounce(func, wait) {
   };
 }
 
-// Create debounced save function
-export const debouncedSaveState = debounce(saveState, 1000);
+// Create debounced save function.
+//
+// saveState() re-throws so direct callers can react, but this runs from a
+// setTimeout callback where nothing can catch it -- the error surfaced as an
+// unhandled exception. Report it to the user instead.
+export const debouncedSaveState = debounce((state) => {
+  try {
+    saveState(state);
+  } catch (e) {
+    if (e.name === 'QuotaExceededError') {
+      notify.show(t('storageQuotaError'), 'error');
+    } else {
+      notify.show(t('storageSaveError'), 'error');
+    }
+  }
+}, 1000);
