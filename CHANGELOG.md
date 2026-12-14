@@ -4,6 +4,15 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### 🐛 Fixed
+
+- **Dev and preview servers were unreachable from Docker.** `vite.config.js` set only
+  `server.port`, so Vite fell back to its default host and bound loopback *inside* the
+  container — `-p 3000:3000` forwarded to an interface where nothing was listening, and
+  `localhost:3000` showed nothing. Both `server` and `preview` now set `host: true`
+  (plus `strictPort`), so the `docker run … -p 3000:3000 … npm run dev` command in
+  README.md and docs/ARCHITECTURE.md works as documented.
+
 ### 🔒 Security
 
 - **Fixed stored XSS in custom items and templates.** `escapeHtml()` relied on the HTML
