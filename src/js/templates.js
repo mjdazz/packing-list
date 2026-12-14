@@ -62,12 +62,12 @@ export class TemplateManager {
       ? window.appState.customItemsManager.getAll()
       : [];
 
-    // Capture checklist state
-    const checklistState = [];
-    const checkboxes = document.querySelectorAll('.checkbox-container input[type="checkbox"]');
-    checkboxes.forEach(checkbox => {
-      checklistState.push(checkbox.checked);
-    });
+    // Capture checklist state as identity keys, matching packingListState v2.
+    // A positional array landed on the wrong items as soon as the generated
+    // list changed shape.
+    const checklistState = window.appState.stateManager
+      ? window.appState.stateManager.getCheckedKeys()
+      : [];
 
     const template = {
       id: crypto.randomUUID(),
@@ -101,21 +101,11 @@ export class TemplateManager {
       }
     });
 
-    // Restore custom items
+    // Merge the template's custom items into the existing ones. This used to
+    // assign `customItems = []` and then save(), which erased every custom item
+    // the user had accumulated, with no confirmation and no way back.
     if (template.customItems && window.appState.customItemsManager) {
-      // Clear existing custom items
-      window.appState.customItemsManager.customItems = [];
-
-      // Add template custom items
-      template.customItems.forEach(item => {
-        window.appState.customItemsManager.customItems.push({
-          ...item,
-          id: crypto.randomUUID() // New ID to avoid conflicts
-        });
-      });
-
-      window.appState.customItemsManager.save();
-      window.appState.customItemsManager.render();
+      window.appState.customItemsManager.mergeItems(template.customItems);
     }
 
     // Regenerate packing list
@@ -123,21 +113,26 @@ export class TemplateManager {
       window.generatePackingList();
     }
 
-    // Restore checklist state after a short delay to ensure DOM is updated
+    // Persist the restored form state. Programmatic .value/.checked assignment
+    // fires no change event, so without this the next reload restored the
+    // pre-template formData and the template appeared to silently unload.
+    if (window.appState.stateManager) {
+      window.appState.stateManager.save();
+    }
+
+    // Restore checklist state. Uses the same double-rAF wait as
+    // StateManager.waitForDOMReady() rather than the old setTimeout(100) race.
     if (template.checklistState) {
-      setTimeout(() => {
-        const checkboxes = document.querySelectorAll('.checkbox-container input[type="checkbox"]');
-        template.checklistState.forEach((checked, index) => {
-          if (checkboxes[index]) {
-            checkboxes[index].checked = checked;
-          }
-        });
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (window.appState.stateManager) {
+          window.appState.stateManager.applyCheckedKeys(template.checklistState);
+        }
 
         // Update packed count
         if (window.appState && window.appState.uiManager) {
           window.appState.uiManager.updatePackedCount();
         }
-      }, 100);
+      }));
     }
 
     return true;

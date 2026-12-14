@@ -107,6 +107,9 @@ export class UIManager {
         checkbox.type = 'checkbox';
         checkbox.className = 'sr-only';
         checkbox.setAttribute('aria-label', `${t('srPackItem')} ${item.name}`);
+        // Identity used to persist packed state. Index positions shift whenever
+        // the list is regenerated, so they cannot be used for this.
+        checkbox.dataset.itemKey = `${category}:${item.name}`;
         checkbox.addEventListener('change', onCheckboxChange);
 
         const checkmark = document.createElement('span');

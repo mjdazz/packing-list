@@ -62,15 +62,30 @@ export class StateManager {
     });
   }
 
-  restoreCheckboxStates(checkedItems) {
-    if (!checkedItems || !Array.isArray(checkedItems)) return;
+  /** Identity keys of every currently-ticked item. */
+  getCheckedKeys() {
+    return Array.from(
+      document.querySelectorAll('.checkbox-container input[type="checkbox"]')
+    )
+      .filter(cb => cb.checked)
+      .map(cb => cb.dataset.itemKey)
+      .filter(Boolean);
+  }
 
-    const checkboxes = document.querySelectorAll('.checkbox-container input[type="checkbox"]');
-    checkedItems.forEach((isChecked, index) => {
-      if (checkboxes[index]) {
-        checkboxes[index].checked = isChecked;
-      }
-    });
+  /** Re-tick items by identity. Items no longer in the list are simply absent. */
+  applyCheckedKeys(keys) {
+    if (!Array.isArray(keys)) return;
+    const wanted = new Set(keys);
+
+    document
+      .querySelectorAll('.checkbox-container input[type="checkbox"]')
+      .forEach(cb => {
+        cb.checked = wanted.has(cb.dataset.itemKey);
+      });
+  }
+
+  restoreCheckboxStates(checkedItems) {
+    this.applyCheckedKeys(checkedItems);
 
     // Update the progress after all checkboxes are set
     this.uiManager.updatePackedCount();
@@ -86,20 +101,29 @@ export class StateManager {
   }
 
   generateList() {
+    // displayPackingList() clears the list and rebuilds every checkbox
+    // unticked. Carry the packed state across by identity so regenerating --
+    // from the Generate button, adding a custom item, or switching language --
+    // no longer silently wipes the user's progress.
+    const checkedBefore = this.getCheckedKeys();
+
     const formData = this.getFormData();
     this.currentItems = generatePackingList(formData, this.customItemsManager);
     this.uiManager.displayPackingList(this.currentItems, () => {
       this.uiManager.updatePackedCount();
       this.save();
     });
+
+    this.applyCheckedKeys(checkedBefore);
     this.uiManager.updatePackedCount();
   }
 
   save() {
     const formData = this.getFormData();
-    const checkedItems = Array.from(
-      document.querySelectorAll('.checkbox-container input[type="checkbox"]')
-    ).map(cb => cb.checked);
+    // Identity keys rather than positions: the list is regenerated from
+    // formData on load, so a positional array lands on the wrong items as soon
+    // as the generated list changes shape.
+    const checkedItems = this.getCheckedKeys();
 
     const state = {
       formData,
