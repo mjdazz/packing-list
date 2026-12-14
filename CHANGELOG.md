@@ -4,6 +4,17 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **TailwindCSS now compiles as part of the Vite build** via `@tailwindcss/vite`, instead
+  of being a hand-generated `output.css` committed to the repo. The old artifact was
+  built in Aug 2025 and never regenerated after the 2.0 refactor, so **49 utilities the
+  markup uses were missing from it** — including `flex-col`, `flex-1`, `gap-2`,
+  `space-y-4`, `p-4`, `border-b`, `shadow-lg`, `fixed`, `z-50`, `top-4`, `right-4` and
+  `translate-x-96`, which left the toast notifications and parts of the layout unstyled
+  in production. The CSS can no longer drift out of sync with the markup.
+- `styles.css` → `src/styles/tailwind.css`; `output.css` deleted.
+
 ### 🐛 Fixed
 
 - **Dev and preview servers were unreachable from Docker.** `vite.config.js` set only

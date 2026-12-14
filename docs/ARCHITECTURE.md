@@ -523,7 +523,7 @@ npm run build (in container)
         ├─> Resolve module imports
         │     ├─> main.js → all dependencies
         │     ├─> TailwindCSS compilation
-        │     └─> accessibility.css + print.css
+        │     └─> tailwind.css + accessibility.css + print.css
         ├─> Bundle JavaScript (ES modules → single bundle)
         ├─> Minify JavaScript
         ├─> Minify CSS
