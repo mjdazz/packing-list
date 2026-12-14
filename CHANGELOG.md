@@ -2,6 +2,24 @@
 
 All notable changes to the Smart Packing List Generator project.
 
+## [Unreleased]
+
+### 🔒 Security
+
+- **Fixed stored XSS in custom items and templates.** `escapeHtml()` relied on the HTML
+  text-node serializer, which escapes only `&`, `<` and `>` — quotes passed through
+  untouched. Because its output is interpolated into double-quoted attributes
+  (`aria-label`, `data-id`), an item or template named `" onmouseover="alert(1)` closed
+  the attribute and attached a live event handler. The payload persisted in
+  localStorage, so it re-armed on every page load. `escapeHtml()` now escapes `"` and
+  `'` as well.
+- Escaped the remaining unescaped interpolations: `quantity`, `category` and `id` in the
+  custom items list, and the trip values in the print header.
+- Rebuilt the per-category progress bar with DOM APIs instead of `innerHTML`, and
+  wrapped the matching `querySelector` lookup in `CSS.escape()` — a quote in a category
+  previously both injected an attribute and threw a `SyntaxError` that aborted
+  `updatePackedCount()` mid-loop.
+
 ## [2.0.0] - 2026-02-26
 
 ### 🎉 Major Refactor - Complete Overhaul

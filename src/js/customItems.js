@@ -73,20 +73,20 @@ export class CustomItemsManager {
       <div class="flex items-center justify-between p-3 bg-white rounded border border-gray-200">
         <span class="text-sm text-gray-700">
           ${escapeHtml(item.name)}
-          ${item.quantity > 1 ? `<span class="text-gray-500">(${item.quantity})</span>` : ''}
-          <span class="text-xs text-gray-400 ml-2">${item.category}</span>
+          ${item.quantity > 1 ? `<span class="text-gray-500">(${escapeHtml(item.quantity)})</span>` : ''}
+          <span class="text-xs text-gray-400 ml-2">${escapeHtml(item.category)}</span>
         </span>
         <div class="flex gap-2">
           <button
             class="edit-custom-item text-sm text-blue-600 hover:text-blue-800 focus:outline-none focus:underline"
-            data-id="${item.id}"
+            data-id="${escapeHtml(item.id)}"
             aria-label="Edit ${escapeHtml(item.name)}"
           >
             Edit
           </button>
           <button
             class="delete-custom-item text-sm text-red-600 hover:text-red-800 focus:outline-none focus:underline"
-            data-id="${item.id}"
+            data-id="${escapeHtml(item.id)}"
             aria-label="Delete ${escapeHtml(item.name)}"
           >
             Delete
