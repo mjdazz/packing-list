@@ -587,6 +587,11 @@ jobs:
 5. Deploy to gh-pages branch
 6. GitHub Pages serves the file
 
+The deploy workflow also accepts a **manual trigger** (`workflow_dispatch`). Pushes made
+with `GITHUB_TOKEN` — such as an auto-merged Dependabot PR — do not fire `push`
+workflows, so Pages can go stale; `workflow_dispatch` is an explicit exception to that
+recursion guard and provides a "Run workflow" button to rebuild on demand.
+
 **Note**: GitHub Actions automatically runs in its own containerized environment, so no local dependencies are required. For local development and building, always use Docker containers as shown above.
 
 ### Pull Request Checks

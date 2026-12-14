@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+  # Manual trigger: pushes made with GITHUB_TOKEN (e.g. an auto-merged
+  # Dependabot PR) do not fire `push` workflows, so Pages can go stale.
+  # workflow_dispatch is an explicit exception to that recursion guard.
+  workflow_dispatch:
 
 permissions:
   contents: read
