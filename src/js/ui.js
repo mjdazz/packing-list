@@ -1,5 +1,5 @@
 // UI rendering and DOM manipulation
-import { translations } from './i18n.js';
+import { translations, t } from './i18n.js';
 import { categoryTranslations } from './packingList.js';
 import { escapeHtml } from './escapeHtml.js';
 
@@ -100,7 +100,7 @@ export class UIManager {
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         checkbox.className = 'sr-only';
-        checkbox.setAttribute('aria-label', `Pack ${item.name}`);
+        checkbox.setAttribute('aria-label', `${t('srPackItem')} ${item.name}`);
         checkbox.addEventListener('change', onCheckboxChange);
 
         const checkmark = document.createElement('span');
@@ -141,11 +141,12 @@ export class UIManager {
     this.elements.progressFill.setAttribute('aria-valuenow', progress);
     this.elements.progressFill.setAttribute('aria-valuemin', '0');
     this.elements.progressFill.setAttribute('aria-valuemax', '100');
-    this.elements.progressFill.setAttribute('aria-label', `Packing progress: ${progress}%`);
+    this.elements.progressFill.setAttribute('aria-label', `${t('srPackingProgress')}: ${progress}%`);
 
     // Update screen reader announcement
     if (this.elements.packingStatusAnnouncement) {
-      this.elements.packingStatusAnnouncement.textContent = `${checkedCount} of ${total} items packed`;
+      this.elements.packingStatusAnnouncement.textContent =
+        `${checkedCount} ${t('of')} ${total} ${t('srItemsPacked')}`;
     }
 
     // Update category progress

@@ -1,6 +1,7 @@
 // Template management
 import { notify } from './notifications.js';
 import { escapeHtml } from './escapeHtml.js';
+import { t } from './i18n.js';
 
 export class TemplateManager {
   constructor() {
@@ -138,7 +139,8 @@ export class TemplateManager {
     if (!container) return;
 
     if (!this.templates.length) {
-      container.innerHTML = '<p class="text-sm text-gray-500 italic">No saved templates</p>';
+      container.innerHTML =
+        `<p class="text-sm text-gray-500 italic">${escapeHtml(t('noSavedTemplates'))}</p>`;
       return;
     }
 
@@ -155,21 +157,21 @@ export class TemplateManager {
               class="load-template flex-1 text-sm px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
               style="background-color: #16a34a; color: white;"
               data-id="${escapeHtml(template.id)}"
-              aria-label="Load template ${escapeHtml(template.name)}"
+              aria-label="${escapeHtml(t('srLoadTemplate'))} ${escapeHtml(template.name)}"
               onmouseover="this.style.backgroundColor='#15803d'"
               onmouseout="this.style.backgroundColor='#16a34a'"
             >
-              📂 Load
+              ${escapeHtml(t('loadButton'))}
             </button>
             <button
               class="delete-template text-sm px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500"
               style="background-color: #dc2626; color: white;"
               data-id="${escapeHtml(template.id)}"
-              aria-label="Delete template ${escapeHtml(template.name)}"
+              aria-label="${escapeHtml(t('srDeleteTemplate'))} ${escapeHtml(template.name)}"
               onmouseover="this.style.backgroundColor='#b91c1c'"
               onmouseout="this.style.backgroundColor='#dc2626'"
             >
-              🗑️ Delete
+              ${escapeHtml(t('deleteButton'))}
             </button>
           </div>
         </div>
@@ -227,7 +229,7 @@ export class TemplateManager {
       btn.addEventListener('click', (e) => {
         const id = e.target.dataset.id;
         const template = this.templates.find(t => t.id === id);
-        if (template && confirm(`Delete template "${template.name}"?`)) {
+        if (template && confirm(`${t('confirmDeleteTemplate')} "${template.name}"`)) {
           this.deleteTemplate(id);
           notify.success('Template deleted');
         }
