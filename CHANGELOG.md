@@ -2,6 +2,44 @@
 
 All notable changes to the Smart Packing List Generator project.
 
+## [Unreleased]
+
+### 🔄 Changed
+
+- **TailwindCSS now compiles as part of the Vite build** via `@tailwindcss/vite`, instead
+  of being a hand-generated `output.css` committed to the repo. The old artifact was
+  built in Aug 2025 and never regenerated after the 2.0 refactor, so **49 utilities the
+  markup uses were missing from it** — including `flex-col`, `flex-1`, `gap-2`,
+  `space-y-4`, `p-4`, `border-b`, `shadow-lg`, `fixed`, `z-50`, `top-4`, `right-4` and
+  `translate-x-96`, which left the toast notifications and parts of the layout unstyled
+  in production. The CSS can no longer drift out of sync with the markup.
+- `styles.css` → `src/styles/tailwind.css`; `output.css` deleted.
+
+### 🐛 Fixed
+
+- **Dev and preview servers were unreachable from Docker.** `vite.config.js` set only
+  `server.port`, so Vite fell back to its default host and bound loopback *inside* the
+  container — `-p 3000:3000` forwarded to an interface where nothing was listening, and
+  `localhost:3000` showed nothing. Both `server` and `preview` now set `host: true`
+  (plus `strictPort`), so the `docker run … -p 3000:3000 … npm run dev` command in
+  README.md and docs/ARCHITECTURE.md works as documented.
+
+### 🔒 Security
+
+- **Fixed stored XSS in custom items and templates.** `escapeHtml()` relied on the HTML
+  text-node serializer, which escapes only `&`, `<` and `>` — quotes passed through
+  untouched. Because its output is interpolated into double-quoted attributes
+  (`aria-label`, `data-id`), an item or template named `" onmouseover="alert(1)` closed
+  the attribute and attached a live event handler. The payload persisted in
+  localStorage, so it re-armed on every page load. `escapeHtml()` now escapes `"` and
+  `'` as well.
+- Escaped the remaining unescaped interpolations: `quantity`, `category` and `id` in the
+  custom items list, and the trip values in the print header.
+- Rebuilt the per-category progress bar with DOM APIs instead of `innerHTML`, and
+  wrapped the matching `querySelector` lookup in `CSS.escape()` — a quote in a category
+  previously both injected an attribute and threw a `SyntaxError` that aborted
+  `updatePackedCount()` mid-loop.
+
 ## [2.0.0] - 2026-02-26
 
 ### 🎉 Major Refactor - Complete Overhaul

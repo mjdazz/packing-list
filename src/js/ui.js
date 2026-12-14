@@ -70,9 +70,14 @@ export class UIManager {
       // Create progress bar
       const progressBar = document.createElement('div');
       progressBar.className = 'w-full bg-gray-200 rounded-full h-1.5';
-      progressBar.innerHTML = `
-        <div class="bg-indigo-600 h-1.5 rounded-full category-progress" style="width: 0%" data-category="${category}"></div>
-      `;
+
+      // Built with DOM APIs rather than innerHTML: category can originate from
+      // unvalidated stored data, and a quote would inject an attribute here.
+      const progressInner = document.createElement('div');
+      progressInner.className = 'bg-indigo-600 h-1.5 rounded-full category-progress';
+      progressInner.style.width = '0%';
+      progressInner.dataset.category = category;
+      progressBar.appendChild(progressInner);
 
       // Append elements to container
       progressContainer.appendChild(progressText);
@@ -159,7 +164,7 @@ export class UIManager {
     // Update each category's progress
     Object.entries(categoryItems).forEach(([category, { total, checked }]) => {
       const progress = Math.round((checked / total) * 100);
-      const progressElement = document.querySelector(`.category-progress[data-category="${category}"]`);
+      const progressElement = document.querySelector(`.category-progress[data-category="${CSS.escape(category)}"]`);
 
       if (progressElement) {
         progressElement.style.width = `${progress}%`;

@@ -154,7 +154,7 @@ export class TemplateManager {
             <button
               class="load-template flex-1 text-sm px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
               style="background-color: #16a34a; color: white;"
-              data-id="${template.id}"
+              data-id="${escapeHtml(template.id)}"
               aria-label="Load template ${escapeHtml(template.name)}"
               onmouseover="this.style.backgroundColor='#15803d'"
               onmouseout="this.style.backgroundColor='#16a34a'"
@@ -164,7 +164,7 @@ export class TemplateManager {
             <button
               class="delete-template text-sm px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-red-500"
               style="background-color: #dc2626; color: white;"
-              data-id="${template.id}"
+              data-id="${escapeHtml(template.id)}"
               aria-label="Delete template ${escapeHtml(template.name)}"
               onmouseover="this.style.backgroundColor='#b91c1c'"
               onmouseout="this.style.backgroundColor='#dc2626'"

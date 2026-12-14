@@ -88,6 +88,7 @@ packing-list/
 │   │   ├── validation.js       # Input validation
 │   │   └── i18n.js             # Internationalization
 │   └── styles/
+│       ├── tailwind.css        # TailwindCSS entry (@import "tailwindcss")
 │       ├── accessibility.css   # Accessibility styles
 │       └── print.css           # Print-friendly styles
 ├── dist/                       # Build output (single HTML file)

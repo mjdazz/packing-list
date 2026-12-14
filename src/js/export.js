@@ -1,4 +1,6 @@
 // Export and print functionality
+import { escapeHtml } from './escapeHtml.js';
+
 export function setupExport() {
   const printBtn = document.getElementById('printBtn');
   if (printBtn) {
@@ -23,7 +25,7 @@ function printPackingList() {
       Generated: ${new Date().toLocaleDateString()}
     </p>
     <p style="font-size: 0.875rem; color: #666;">
-      Trip: ${nights} nights, ${weather} weather, ${accommodation}
+      Trip: ${escapeHtml(nights)} nights, ${escapeHtml(weather)} weather, ${escapeHtml(accommodation)}
     </p>
   `;
 
