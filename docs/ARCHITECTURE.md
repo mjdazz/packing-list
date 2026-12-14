@@ -589,6 +589,59 @@ jobs:
 
 **Note**: GitHub Actions automatically runs in its own containerized environment, so no local dependencies are required. For local development and building, always use Docker containers as shown above.
 
+### Pull Request Checks
+
+GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every pull request against `main`:
+
+```yaml
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:          # required status check on main
+    runs-on: ubuntu-latest
+    steps:
+      - Checkout code
+      - Setup Node.js 24
+      - npm ci
+      - npm test
+      - npm run build
+```
+
+The `test` job is configured as a **required status check** on `main` via a repository
+ruleset, so no pull request can merge until tests and the build both pass.
+
+### Dependency Updates
+
+Dependabot (`.github/dependabot.yml`) opens weekly update PRs for the `npm` and
+`github-actions` ecosystems.
+
+`.github/workflows/dependabot-automerge.yml` arms GitHub's native auto-merge on
+Dependabot PRs that are **patch** or **minor** version bumps:
+
+```yaml
+name: Dependabot auto-merge
+
+on: pull_request
+
+jobs:
+  automerge:
+    if: github.actor == 'dependabot[bot]'
+    steps:
+      - dependabot/fetch-metadata@v2
+      - gh pr merge --auto --squash   # patch + minor only
+```
+
+**Process**:
+1. Dependabot opens a PR
+2. The workflow reads the update type from Dependabot metadata
+3. Patch/minor bumps get auto-merge armed; **major bumps are left for manual review**
+4. GitHub holds the merge until the required `test` check passes
+5. If `test` fails, the PR simply stays open
+
 ### Containerized Development Environment
 
 All local development and build commands are executed in Docker containers using the official Node.js 24 image:
