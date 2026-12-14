@@ -186,6 +186,18 @@ Manual testing checklist:
 - [ ] Print layout is clean
 - [ ] Both languages work correctly
 
+### Automated Checks
+
+Every pull request against `main` runs `npm test` and `npm run build` via the `test`
+job in `.github/workflows/ci.yml`. That job is a required status check, so nothing
+merges until it passes.
+
+## 📦 Dependency Updates
+
+Dependabot opens weekly update PRs. **Patch and minor** bumps are auto-merged once the
+`test` check passes (`.github/workflows/dependabot-automerge.yml`); **major** bumps are
+always left for manual review.
+
 ## 🤝 Contributing
 
 This is a personal project, but suggestions are welcome!
