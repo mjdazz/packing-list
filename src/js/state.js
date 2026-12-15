@@ -18,6 +18,7 @@ export class StateManager {
       beach: document.getElementById('beach').checked,
       sauna: document.getElementById('sauna').checked,
       gym: document.getElementById('gym').checked,
+      work_trip: document.getElementById('work_trip').checked,
       hiking: document.getElementById('hiking').checked,
       climbing: document.getElementById('climbing').checked,
       abroad: document.getElementById('abroad').checked,
@@ -52,7 +53,7 @@ export class StateManager {
     if (formData.weather) document.getElementById('weather').value = formData.weather;
     if (formData.accommodation) document.getElementById('accommodation').value = formData.accommodation;
 
-    const checkboxes = ['beach', 'sauna', 'gym', 'hiking', 'climbing', 'abroad', 'flight', 'fotos', 'washing_machine'];
+    const checkboxes = ['beach', 'sauna', 'gym', 'work_trip', 'hiking', 'climbing', 'abroad', 'flight', 'fotos', 'washing_machine'];
     checkboxes.forEach(id => {
       if (formData[id] !== undefined) {
         const element = document.getElementById(id);
@@ -143,7 +144,7 @@ export class StateManager {
   setupEventListeners() {
     // Save state on form input changes
     const formInputs = [
-      'nights', 'weather', 'accommodation', 'beach', 'sauna', 'gym',
+      'nights', 'weather', 'accommodation', 'beach', 'sauna', 'gym', 'work_trip',
       'hiking', 'climbing', 'abroad', 'flight', 'fotos', 'washing_machine'
     ];
 

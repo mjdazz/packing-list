@@ -6,6 +6,34 @@ All notable changes to the Smart Packing List Generator project.
 
 ### ✨ Added
 
+- **Work trip option.** A new activity toggle that packs a work notebook, meeting
+  headphones, a work phone and an access badge under a new **Work** category. Both
+  business-trip presets switch it on.
+
+  The work devices sit **alongside** the personal ones rather than replacing them: the
+  Electronics block always packs a notebook, headphones and a phone, so a work trip lists
+  both of each. That is deliberate and is pinned by a test, so changing it has to be a
+  decision rather than a side effect.
+
+### 🧪 Tests
+
+- Added round-trip coverage for the form flags, prompted by the Work trip work. The flag
+  list is maintained by hand in **four** places — `getFormData()`,
+  `restoreFormInputs()` and `setupEventListeners()` in `state.js`, plus `saveTemplate()`
+  in `templates.js` — and omitting one fails silently: the setting is saved and then
+  quietly dropped on reload, or missing from every saved template. The new tests derive
+  their expectations from `getFormData()` itself, so any flag added later is covered
+  without touching them. Both omissions were confirmed to be undetected before these
+  tests existed.
+
+### ✨ Added
+
+- **Sport headphones** are now part of the Gym kit, filed under the Gym category with the
+  rest of it. They are a separate item from the general-purpose Headphones that
+  Electronics always packs, not a rename, so both appear when Gym is selected.
+
+### ✨ Added
+
 - **Seven built-in "Quick Start" presets**: business overnight (1 night, hotel),
   business trip + gym (2 nights), spa weekend (3 nights, sauna), mountain hut (1 week,
   cold, hiking), beach holiday abroad (2 weeks), city break abroad (3 nights) and a

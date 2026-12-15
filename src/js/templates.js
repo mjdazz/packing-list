@@ -51,6 +51,7 @@ export class TemplateManager {
       beach: document.getElementById('beach').checked,
       sauna: document.getElementById('sauna').checked,
       gym: document.getElementById('gym').checked,
+      work_trip: document.getElementById('work_trip').checked,
       hiking: document.getElementById('hiking').checked,
       climbing: document.getElementById('climbing').checked,
       abroad: document.getElementById('abroad').checked,

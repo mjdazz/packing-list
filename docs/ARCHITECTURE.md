@@ -1267,7 +1267,7 @@ This architecture achieves the project's goals:
 ✅ **Single-page application** (via Vite + vite-plugin-singlefile)
 ✅ **Containerized development** (Docker-based builds, no local dependencies)
 ✅ **Modern development experience** (ES6 modules, HMR)
-✅ **Maintainable codebase** (12 modules, 409-line HTML, clear separation)
+✅ **Maintainable codebase** (12 modules, 415-line HTML, clear separation)
 ✅ **Accessible** (WCAG AA compliant)
 ✅ **Performant** (debouncing, caching, optimized rendering)
 ✅ **Deployable to GitHub Pages** (automated CI/CD)

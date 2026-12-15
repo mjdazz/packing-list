@@ -104,8 +104,14 @@ export const translations = {
 
         // Gym
         gym: 'Gym',
+        workTrip: 'Work trip',
         sportswear: 'Sportswear',
         sportShoes: 'Sport shoes',
+        sportHeadphones: 'Sport headphones',
+        workNotebook: 'Work notebook',
+        meetingHeadphones: 'Meeting headphones',
+        workPhone: 'Work phone',
+        accessBadge: 'Access badge',
 
         // Weather options
         weatherWarm: '☀️ Warm',
@@ -124,6 +130,7 @@ export const translations = {
         categoryAccommodation: 'Accommodation',
         categoryMisc: 'Miscellaneous',
         categoryGym: 'Gym',
+        categoryWork: '💼 Work',
 
         // Accommodation types
         accommodationHotel: 'Hotel',
@@ -281,8 +288,14 @@ export const translations = {
 
         // Gym
         gym: 'Fitnessstudio',
+        workTrip: 'Dienstreise',
         sportswear: 'Sportkleidung',
         sportShoes: 'Sportschuhe',
+        sportHeadphones: 'Sportkopfhörer',
+        workNotebook: 'Arbeitsnotebook',
+        meetingHeadphones: 'Meeting-Kopfhörer',
+        workPhone: 'Diensthandy',
+        accessBadge: 'Firmenausweis',
 
         // Weather options
         weatherWarm: '☀️ Warm',
@@ -301,6 +314,7 @@ export const translations = {
         categoryAccommodation: 'Unterkunft',
         categoryMisc: 'Verschiedenes',
         categoryGym: 'Fitnessstudio',
+        categoryWork: '💼 Arbeit',
 
         // Accommodation types
         accommodationHotel: 'Hotel',

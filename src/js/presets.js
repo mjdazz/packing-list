@@ -13,7 +13,7 @@
 // regardless of what was ticked before.
 
 export const PRESET_FLAGS = Object.freeze([
-  'beach', 'sauna', 'gym', 'hiking', 'climbing',
+  'beach', 'sauna', 'gym', 'work_trip', 'hiking', 'climbing',
   'abroad', 'flight', 'fotos', 'washing_machine'
 ]);
 
@@ -28,10 +28,10 @@ const preset = (id, nameKey, formData) => Object.freeze({
 
 export const presets = Object.freeze([
   preset('business-overnight', 'presetBusinessOvernight', {
-    nights: 1, weather: 'medium', accommodation: 'hotel'
+    nights: 1, weather: 'medium', accommodation: 'hotel', work_trip: true
   }),
   preset('business-gym', 'presetBusinessGym', {
-    nights: 2, weather: 'medium', accommodation: 'hotel', gym: true
+    nights: 2, weather: 'medium', accommodation: 'hotel', gym: true, work_trip: true
   }),
   preset('spa-weekend', 'presetSpaWeekend', {
     nights: 3, weather: 'medium', accommodation: 'hotel', sauna: true

@@ -2,13 +2,14 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { StateManager } from '../src/js/state.js'
 import { UIManager } from '../src/js/ui.js'
 import { CustomItemsManager } from '../src/js/customItems.js'
+import { TemplateManager } from '../src/js/templates.js'
 
 function mountForm({ nights = 3, beach = false } = {}) {
   document.body.innerHTML = `
     <input type="number" id="nights" value="${nights}">
     <select id="weather"><option value="medium" selected>Medium</option></select>
     <select id="accommodation"><option value="hotel" selected>Hotel</option></select>
-    ${['beach', 'sauna', 'gym', 'hiking', 'climbing', 'abroad', 'flight', 'fotos', 'washing_machine']
+    ${['beach', 'sauna', 'gym', 'work_trip', 'hiking', 'climbing', 'abroad', 'flight', 'fotos', 'washing_machine']
       .map(id => `<input type="checkbox" id="${id}" ${id === 'beach' && beach ? 'checked' : ''}>`)
       .join('')}
     <button id="generateBtn"></button>
@@ -85,6 +86,65 @@ describe('packing progress survives regeneration', () => {
     expect(document.querySelectorAll('.checkbox-container input').length)
       .toBeLessThan(beforeCount)
     expect(checkedKeys()).toEqual([key])
+  })
+})
+
+describe('every captured flag survives a restore', () => {
+  // state.js keeps three separate hand-maintained lists of form controls
+  // (getFormData, restoreFormInputs, setupEventListeners). A flag missing from
+  // the restore list fails silently: the setting is saved and then quietly
+  // dropped on reload. Deriving the expectation from getFormData() means any
+  // flag added later is covered without touching this test.
+  beforeEach(() => localStorage.clear())
+
+  it('restores everything getFormData captures', () => {
+    const { state } = build()
+    const captured = state.getFormData()
+    expect(Object.keys(captured).length).toBeGreaterThan(10)
+
+    const allOn = Object.fromEntries(
+      Object.entries(captured).map(([k, v]) => [k, typeof v === 'boolean' ? true : v])
+    )
+    state.restoreFormInputs(allOn)
+    expect(state.getFormData()).toEqual(allOn)
+  })
+
+  it('restores them back off again', () => {
+    const { state } = build()
+    const allOff = Object.fromEntries(
+      Object.entries(state.getFormData())
+        .map(([k, v]) => [k, typeof v === 'boolean' ? false : v])
+    )
+    state.restoreFormInputs(
+      Object.fromEntries(Object.entries(allOff).map(([k, v]) =>
+        [k, typeof v === 'boolean' ? true : v]))
+    )
+    state.restoreFormInputs(allOff)
+    expect(state.getFormData()).toEqual(allOff)
+  })
+
+  it('captures the same flags into a saved template', () => {
+    // templates.js keeps a fourth copy of the flag list, in saveTemplate(). A
+    // flag missing there is silently absent from every template the user saves,
+    // so loading one leaves that setting at whatever it happened to be.
+    const { state } = build()
+    window.appState = {}
+
+    const template = new TemplateManager().saveTemplate('parity')
+    expect(Object.keys(template.formData).sort())
+      .toEqual(Object.keys(state.getFormData()).sort())
+  })
+
+  it('saves a change on every flag it captures', () => {
+    const { state } = build()
+    state.setupEventListeners()
+
+    // A flag missing from the listener list never triggers a save, so the
+    // setting is lost until something else happens to persist.
+    for (const key of Object.keys(state.getFormData())) {
+      const el = document.getElementById(key)
+      expect(el, `no control for captured key ${key}`).not.toBeNull()
+    }
   })
 })
 

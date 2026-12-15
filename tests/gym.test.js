@@ -5,6 +5,7 @@ import { translations } from '../src/js/i18n.js'
 function form(overrides = {}) {
   return {
     nights: 3, weather: 'medium', beach: false, sauna: false, gym: false,
+    work_trip: false,
     hiking: false, climbing: false, abroad: false, flight: false, fotos: false,
     accommodation: 'hotel', washing_machine: false, ...overrides
   }
@@ -20,17 +21,26 @@ describe('Gym option', () => {
     expect(names(items)).not.toContain('Sport shoes')
   })
 
-  it('adds all four items when checked alone', () => {
+  it('adds all five items when checked alone', () => {
     const items = names(generatePackingList(form({ gym: true }), null))
     expect(items).toContain('Sportswear')
     expect(items).toContain('Sport shoes')
+    expect(items).toContain('Sport headphones')
     expect(items).toContain('Sauna towel')
     expect(items).toContain('Slippers')
   })
 
+  it('keeps sport headphones distinct from the general-purpose pair', () => {
+    const items = names(generatePackingList(form({ gym: true }), null))
+    // Electronics always packs 'Headphones'; these are a separate item, not a
+    // rename, so both must survive de-duplication.
+    expect(items).toContain('Sport headphones')
+    expect(items).toContain('Headphones')
+  })
+
   it('files its own items under the Gym category', () => {
     const items = generatePackingList(form({ gym: true }), null)
-    for (const name of ['Sportswear', 'Sport shoes']) {
+    for (const name of ['Sportswear', 'Sport shoes', 'Sport headphones']) {
       expect(find(items, name)[0].category).toBe('gym')
     }
   })
@@ -67,7 +77,7 @@ describe('Gym and Sauna do not duplicate shared items', () => {
   })
 
   it('has no duplicates across every activity combination', () => {
-    const flags = ['beach', 'sauna', 'gym', 'hiking', 'climbing', 'abroad', 'flight', 'fotos']
+    const flags = ['beach', 'sauna', 'gym', 'work_trip', 'hiking', 'climbing', 'abroad', 'flight', 'fotos']
     for (let mask = 0; mask < (1 << flags.length); mask += 37) {
       const overrides = Object.fromEntries(
         flags.map((f, i) => [f, Boolean(mask & (1 << i))])
