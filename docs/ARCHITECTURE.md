@@ -51,6 +51,7 @@ src/js/
 ├── ui.js                # DOM manipulation & rendering
 ├── customItems.js       # Custom items feature manager
 ├── templates.js         # Template save/load system
+├── presets.js           # Built-in, read-only trip presets
 ├── notifications.js     # Toast notification system
 ├── validation.js        # Input validation utilities
 └── i18n.js              # Internationalization
@@ -71,7 +72,8 @@ main.js
   │     ├─> storage.js
   │     └─> notifications.js
   └─> templates.js
-        └─> notifications.js
+        ├─> notifications.js
+        └─> presets.js
 ```
 
 ### Module Descriptions
@@ -269,6 +271,21 @@ class NotificationManager {
   info(message)                 // Convenience method
 }
 ```
+
+#### **presets.js** (Data Module)
+- **Responsibility**: The built-in trip presets offered under "Quick Start"
+- **Key Features**:
+  - A frozen array of `{ id, nameKey, formData }`; no storage, nothing to corrupt
+  - Every activity flag is stated explicitly, so loading a preset produces the same
+    list regardless of what was ticked before
+  - Names live in the translation tables under `nameKey`, so they follow the language
+- **Exports**: `presets`, `findPreset(id)`, `PRESET_FLAGS`
+
+Presets are deliberately **not** seeded into `packingListTemplates`. A deleted preset
+would silently return on the next load (or need a "seeded" flag to stop it), and a
+stored name could never be re-translated. `TemplateManager.findById()` resolves a saved
+template first and falls back to a preset, so `loadTemplate()` handles both; presets
+render load-only, with no date and no delete button.
 
 #### **validation.js** (Utility Module)
 - **Responsibility**: Input validation
@@ -1250,7 +1267,7 @@ This architecture achieves the project's goals:
 ✅ **Single-page application** (via Vite + vite-plugin-singlefile)
 ✅ **Containerized development** (Docker-based builds, no local dependencies)
 ✅ **Modern development experience** (ES6 modules, HMR)
-✅ **Maintainable codebase** (11 modules, 349-line HTML, clear separation)
+✅ **Maintainable codebase** (12 modules, 409-line HTML, clear separation)
 ✅ **Accessible** (WCAG AA compliant)
 ✅ **Performant** (debouncing, caching, optimized rendering)
 ✅ **Deployable to GitHub Pages** (automated CI/CD)
