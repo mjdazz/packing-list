@@ -4,6 +4,29 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **Immutability pass**, per the project's stated immutable-data rule:
+  - `renderTemplateList()` called `.sort()` directly on `this.templates`. `sort` is
+    in-place, so a *display* operation reordered canonical state on every page load (via
+    `init()`), and the next `save()` persisted the reordering. It now sorts a copy, and
+    a template missing `createdAt` no longer makes the comparator return `NaN`.
+  - `editItem()` used `Object.assign` to mutate the stored object with no key allow-list,
+    so a caller could rewrite `id`. It now replaces the entry and accepts only
+    `name`/`quantity`/`category`, revalidating the result.
+  - `TemplateManager` no longer assigns to and pushes into `CustomItemsManager`'s private
+    array; it goes through `setItems()`/`mergeItems()`.
+  - Remaining `push` calls on persisted state and the category-grouping accumulator in
+    `ui.js` were converted to non-mutating forms.
+- Delete and edit handlers read `e.currentTarget.dataset.id` instead of `e.target`, which
+  silently yielded `undefined` as soon as any child element was added inside those buttons.
+
+### 📝 Documentation
+
+- `docs/ARCHITECTURE.md` documented the custom items key as `packingListCustomItems`; the
+  code has always used `customPackingItems`. Corrected, along with the `SCHEMA_VERSION`
+  and state-shape examples.
+
 ### ✨ Added
 
 - **Gym option.** A new activity toggle that adds sportswear, sport shoes, a sauna towel

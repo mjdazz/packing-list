@@ -30,13 +30,10 @@ export class UIManager {
     const lang = document.documentElement.lang || 'en';
 
     // Group items by category
-    const categories = {};
-    items.forEach(item => {
-      if (!categories[item.category]) {
-        categories[item.category] = [];
-      }
-      categories[item.category].push(item);
-    });
+    const categories = items.reduce((acc, item) => ({
+      ...acc,
+      [item.category]: [...(acc[item.category] || []), item]
+    }), {});
 
     // Create a section for each category
     Object.entries(categories).forEach(([category, categoryItems]) => {
