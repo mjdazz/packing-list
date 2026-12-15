@@ -1241,6 +1241,9 @@ The architecture is extensible for future enhancements while maintaining simplic
 
 ---
 
-**Last Updated**: 2026-02-26
-**Version**: 2.0.0
+**Last Updated**: 2026-12-15
 **Maintainer**: See README.md for contribution guidelines
+
+> The project carries no version number. It ships as a single HTML page to GitHub Pages
+> and is never published to a registry, so nothing reads or consumes a version;
+> `package.json` is marked `private`. `CHANGELOG.md` is the record of what changed.
