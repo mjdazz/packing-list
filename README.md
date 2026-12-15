@@ -15,6 +15,9 @@ A modern, accessible single-page application that generates customized packing l
 ### Additional Features
 - **Custom Items**: Add, edit, and delete your own packing items
 - **Templates**: Save and load trip configurations for reuse
+- **Quick Start Presets**: Seven built-in trips (business overnight, business + gym,
+  spa weekend, mountain hut, beach holiday, city break, climbing weekend) loadable
+  in one click
 - **Toast Notifications**: Modern, non-intrusive user feedback
 - **Full Accessibility**: WCAG AA compliant with keyboard navigation and screen reader support
 - **Session Persistence**: Automatically saves your progress with validated storage
@@ -84,6 +87,7 @@ packing-list/
 │   │   ├── ui.js               # DOM manipulation
 │   │   ├── customItems.js      # Custom items manager
 │   │   ├── templates.js        # Template system
+│   │   ├── presets.js          # Built-in trip presets
 │   │   ├── notifications.js    # Toast notifications
 │   │   ├── validation.js       # Input validation
 │   │   └── i18n.js             # Internationalization
@@ -107,6 +111,15 @@ packing-list/
    bottom of its category, so the top of every group is what you still need
 5. Track progress with visual indicators. A category that reaches 100% folds down to
    its heading; click the heading to reopen it, or untick an item and it reopens itself
+
+### Quick Start Presets
+
+1. Pick a trip from the "Quick Start" list (e.g. "Mountain hut (1 week)")
+2. The form fills in and the list regenerates immediately
+3. Adjust anything you like afterwards — presets are a starting point, not a lock
+
+Presets are built in and read-only: they cannot be deleted, they are always available,
+and their names follow the interface language. Your own saved templates are separate.
 
 ### Custom Items
 

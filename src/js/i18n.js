@@ -132,6 +132,14 @@ export const translations = {
         accommodationHolidayHome: 'Holiday Home',
 
         // Templates
+        quickStart: '⭐ Quick Start',
+        presetBusinessOvernight: '💼 Business trip (1 night)',
+        presetBusinessGym: '💼 Business trip + gym (2 nights)',
+        presetSpaWeekend: '🧖 Spa weekend (3 nights)',
+        presetMountainHut: '🏔️ Mountain hut (1 week)',
+        presetBeachHoliday: '🏖️ Beach holiday abroad (2 weeks)',
+        presetCityBreak: '🏙️ City break abroad (3 nights)',
+        presetClimbingWeekend: '🧗 Climbing weekend (2 nights)',
         templates: '💾 Templates',
         saveTemplate: 'Save Current Settings',
         savedTemplates: 'Saved Templates',
@@ -140,6 +148,10 @@ export const translations = {
         loadButton: '📂 Load',
         deleteButton: '🗑️ Delete',
         noSavedTemplates: 'No saved templates',
+        templateSaved: 'Template saved',
+        templateLoaded: 'Template loaded',
+        templateDeleted: 'Template deleted',
+        templateNameRequired: 'Please enter a template name',
 
         // Custom items
         customItems: '✏️ Custom Items',
@@ -297,6 +309,14 @@ export const translations = {
         accommodationHolidayHome: 'Ferienwohnung',
 
         // Templates
+        quickStart: '⭐ Schnellstart',
+        presetBusinessOvernight: '💼 Geschäftsreise (1 Nacht)',
+        presetBusinessGym: '💼 Geschäftsreise + Gym (2 Nächte)',
+        presetSpaWeekend: '🧖 Wellness-Wochenende (3 Nächte)',
+        presetMountainHut: '🏔️ Berghütte (1 Woche)',
+        presetBeachHoliday: '🏖️ Strandurlaub im Ausland (2 Wochen)',
+        presetCityBreak: '🏙️ Städtetrip im Ausland (3 Nächte)',
+        presetClimbingWeekend: '🧗 Kletter-Wochenende (2 Nächte)',
         templates: '💾 Vorlagen',
         saveTemplate: 'Aktuelle Einstellungen speichern',
         savedTemplates: 'Gespeicherte Vorlagen',
@@ -305,6 +325,10 @@ export const translations = {
         loadButton: '📂 Laden',
         deleteButton: '🗑️ Löschen',
         noSavedTemplates: 'Keine gespeicherten Vorlagen',
+        templateSaved: 'Vorlage gespeichert',
+        templateLoaded: 'Vorlage geladen',
+        templateDeleted: 'Vorlage gelöscht',
+        templateNameRequired: 'Bitte einen Vorlagennamen eingeben',
 
         // Custom items
         customItems: '✏️ Eigene Gegenstände',

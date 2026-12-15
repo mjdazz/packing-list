@@ -3,6 +3,7 @@ import { notify } from './notifications.js';
 import { escapeHtml } from './escapeHtml.js';
 import { t } from './i18n.js';
 import { validateTemplateShape, validateStoredArray } from './validation.js';
+import { presets, findPreset } from './presets.js';
 
 export class TemplateManager {
   constructor() {
@@ -86,8 +87,13 @@ export class TemplateManager {
     return template;
   }
 
+  /** A saved template, or one of the built-in presets. */
+  findById(id) {
+    return this.templates.find(t => t.id === id) || findPreset(id);
+  }
+
   loadTemplate(id) {
-    const template = this.templates.find(t => t.id === id);
+    const template = this.findById(id);
     if (!template) return false;
 
     // Restore form inputs
@@ -143,6 +149,35 @@ export class TemplateManager {
     this.templates = this.templates.filter(t => t.id !== id);
     this.save();
     this.renderTemplateList();
+  }
+
+  /**
+   * Built-in presets: load-only, with no date and no delete button, since there is
+   * nothing stored to delete. The label is a `.i18n` span rather than raw text, so
+   * setLanguage() re-translates it in place on the next switch -- it re-queries
+   * `.i18n` from the live document, so nothing has to be re-rendered.
+   */
+  renderPresetList() {
+    const container = document.getElementById('presetList');
+    if (!container) return;
+
+    container.innerHTML = presets.map(p => `
+      <button
+        class="load-preset w-full text-left text-sm px-3 py-2 bg-gray-50 rounded border border-gray-200 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-green-500"
+        data-id="${escapeHtml(p.id)}"
+        aria-label="${escapeHtml(t('srLoadTemplate'))} ${escapeHtml(t(p.nameKey))}"
+      >
+        <span class="i18n" data-key="${escapeHtml(p.nameKey)}">${escapeHtml(t(p.nameKey))}</span>
+      </button>
+    `).join('');
+
+    container.querySelectorAll('.load-preset').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (this.loadTemplate(e.currentTarget.dataset.id)) {
+          notify.success(t('templateLoaded'));
+        }
+      });
+    });
   }
 
   renderTemplateList() {
@@ -207,9 +242,9 @@ export class TemplateManager {
         if (name) {
           this.saveTemplate(name);
           templateNameInput.value = '';
-          notify.success('Template saved successfully!');
+          notify.success(t('templateSaved'));
         } else {
-          notify.error('Please enter a template name');
+          notify.error(t('templateNameRequired'));
         }
       });
 
@@ -223,6 +258,7 @@ export class TemplateManager {
     }
 
     // Initial render
+    this.renderPresetList();
     this.renderTemplateList();
   }
 
@@ -234,7 +270,7 @@ export class TemplateManager {
       btn.addEventListener('click', (e) => {
         const id = e.currentTarget.dataset.id;
         if (this.loadTemplate(id)) {
-          notify.success('Template loaded successfully!');
+          notify.success(t('templateLoaded'));
         }
       });
     });
@@ -245,7 +281,7 @@ export class TemplateManager {
         const template = this.templates.find(t => t.id === id);
         if (template && confirm(`${t('confirmDeleteTemplate')} "${template.name}"`)) {
           this.deleteTemplate(id);
-          notify.success('Template deleted');
+          notify.success(t('templateDeleted'));
         }
       });
     });

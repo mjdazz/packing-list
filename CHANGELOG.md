@@ -6,6 +6,26 @@ All notable changes to the Smart Packing List Generator project.
 
 ### ✨ Added
 
+- **Seven built-in "Quick Start" presets**: business overnight (1 night, hotel),
+  business trip + gym (2 nights), spa weekend (3 nights, sauna), mountain hut (1 week,
+  cold, hiking), beach holiday abroad (2 weeks), city break abroad (3 nights) and a
+  climbing weekend (2 nights). One click fills the form and regenerates the list.
+
+  Presets are read-only and live in `src/js/presets.js` rather than being seeded into
+  the user's stored templates — a deleted preset would otherwise silently return on the
+  next load, and a stored name could never be re-translated. Their labels are rendered
+  as `.i18n` spans, so a language switch retranslates them in place. Every activity flag
+  is stated explicitly, so loading one is never order-dependent on what was ticked
+  before.
+
+### 🐛 Fixed
+
+- The template toasts ("Template saved", "Template loaded", "Template deleted",
+  "Please enter a template name") were hardcoded English. They now come from the
+  translation tables.
+
+### ✨ Added
+
 - **A readable overview once items are checked off.** Previously a packed item looked
   identical to an unpacked one apart from the tick in its box, so a 40-item list gave no
   way to scan what was left.
