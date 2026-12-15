@@ -88,6 +88,10 @@ export class StateManager {
   restoreCheckboxStates(checkedItems) {
     this.applyCheckedKeys(checkedItems);
 
+    // Ticks are restored onto a freshly generated list, which is in generated
+    // order; sink the packed ones so a reload looks like the session did.
+    this.uiManager.reorderPackedItems();
+
     // Update the progress after all checkboxes are set
     this.uiManager.updatePackedCount();
   }
@@ -116,6 +120,7 @@ export class StateManager {
     });
 
     this.applyCheckedKeys(checkedBefore);
+    this.uiManager.reorderPackedItems();
     this.uiManager.updatePackedCount();
   }
 

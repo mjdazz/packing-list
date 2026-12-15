@@ -4,6 +4,25 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **A readable overview once items are checked off.** Previously a packed item looked
+  identical to an unpacked one apart from the tick in its box, so a 40-item list gave no
+  way to scan what was left.
+  - Packed items are now **struck through and dimmed** (pure CSS, so it lands in the
+    same frame as the tick).
+  - They **sink to the bottom of their own category**, with a dotted divider marking the
+    split. Both partitions stay in generated order, so a row only ever crosses the
+    boundary and the list never scrambles. Real DOM nodes are moved rather than CSS
+    `order`, because tab order follows DOM order — and because a move can blur the node,
+    focus is captured and restored around it.
+  - A category **folds down to its heading once everything in it is packed**, and
+    reopens on its own if an item is unticked. Auto-collapse fires only on the transition
+    into completion, so reopening a finished category by hand sticks. The heading is a
+    button inside the `<h3>` with `aria-expanded` and `aria-controls`; collapsing while
+    focus is inside the list moves focus to the heading instead of dropping it on
+    `<body>`.
+
 ### 🗑️ Removed
 
 - **Print support, in full.** The Print button, `src/js/export.js`, `src/styles/print.css`

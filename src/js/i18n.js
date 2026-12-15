@@ -161,6 +161,7 @@ export const translations = {
         srItemsPacked: 'items packed',
         srEditItem: 'Edit',
         srDeleteItem: 'Delete',
+        srCategoryComplete: 'complete',
         srLoadTemplate: 'Load template',
         srDeleteTemplate: 'Delete template'
     },
@@ -325,6 +326,7 @@ export const translations = {
         srItemsPacked: 'Gegenstände eingepackt',
         srEditItem: 'Bearbeiten',
         srDeleteItem: 'Löschen',
+        srCategoryComplete: 'vollständig',
         srLoadTemplate: 'Vorlage laden',
         srDeleteTemplate: 'Vorlage löschen'
     }
