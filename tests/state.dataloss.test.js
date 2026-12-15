@@ -88,6 +88,46 @@ describe('packing progress survives regeneration', () => {
   })
 })
 
+describe('packed rows stay sunk across a regeneration', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('re-partitions the rebuilt list so a reload looks like the session did', () => {
+    const { state } = build()
+    state.generateList()
+
+    const key = tick('Toothbrush')
+    state.uiManager.reorderPackedItems()
+
+    const rowsFor = cat => {
+      const list = document.getElementById(
+        document.querySelector(`[data-category="${cat}"] input[type="checkbox"]`)
+          .closest('.items-list').id
+      )
+      return [...list.children].map(r => r.querySelector('input').dataset.itemKey)
+    }
+    const category = key.split(':')[0]
+    expect(rowsFor(category).at(-1)).toBe(key)
+
+    // generateList() rebuilds every row unticked, re-applies ticks by identity,
+    // and must sink them again -- otherwise a reload shows them interleaved.
+    state.generateList()
+    expect(checkedKeys()).toContain(key)
+    expect(rowsFor(category).at(-1)).toBe(key)
+  })
+
+  it('sinks packed rows when state is restored from storage', () => {
+    const { state } = build()
+    state.generateList()
+    const key = tick('Toothbrush')
+
+    state.restoreCheckboxStates([key])
+    const list = document
+      .querySelector(`[data-category="${key.split(':')[0]}"] input[type="checkbox"]`)
+      .closest('.items-list')
+    expect([...list.children].at(-1).querySelector('input').dataset.itemKey).toBe(key)
+  })
+})
+
 describe('identity-keyed persistence', () => {
   beforeEach(() => localStorage.clear())
 

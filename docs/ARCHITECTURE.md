@@ -158,18 +158,47 @@ const stateSchema = {
   - ARIA attribute management
   - Progress tracking display
   - Category-based rendering
-  - Event delegation
+  - Packed-item overview: strike-through, sinking, category collapse
 - **Exports**: `UIManager` class
 
 ```javascript
 class UIManager {
-  constructor()                 // Cache DOM elements
-  renderPackingList(items)      // Render items by category
-  updatePackedCount()           // Update progress bar with ARIA
-  attachCheckboxListeners()     // Event delegation for checkboxes
-  clearPackingList()            // Clear displayed list
+  constructor()                        // Cache DOM elements
+  displayPackingList(items, onChange)  // Render items by category
+  updatePackedCount()                  // Update progress bars with ARIA
+  reorderCategory(itemsList)           // Sink packed rows within one category
+  reorderPackedItems()                 // Re-partition every category
+  setCategoryCollapsed(section, bool)  // Fold a category, moving focus if needed
+  syncCategoryCompletion(...)          // Auto-collapse / reopen on completion
 }
 ```
+
+##### Packed-item overview
+
+Three behaviours make it possible to see what is still unpacked at a glance:
+
+1. **Strike-through and dim** — pure CSS (`.checkbox-container input:checked ~
+   .item-name`), so it lands in the same frame as the tick and holds even if the
+   reordering below never runs.
+2. **Sinking** — `reorderCategory()` partitions a category's rows into unpacked then
+   packed, each partition in generated order, so a row only ever crosses the boundary
+   and the list never scrambles. Actual DOM nodes are moved rather than CSS `order`,
+   because tab order follows DOM order and `space-y-*` margins do too. A move is a
+   remove + insert that can blur the node — which is exactly the checkbox the user just
+   pressed Space on — so focus is captured and restored around it. The first packed row
+   is marked `is-first-packed` and renders the divider.
+3. **Collapse on completion** — `updatePackedCount()` already computes `{ total,
+   checked }` per category, so it drives `syncCategoryCompletion()`. Auto-collapse fires
+   only on the *transition* into 100%, and auto-expand only on the transition out, so a
+   manual click in between stands. The heading is a `<button>` inside the `<h3>`
+   (standard accordion shape) with `aria-expanded` and an `aria-controls` pointing at an
+   index-based id — never the raw category string, which can come from stored
+   custom-item data. Collapsing while focus is inside the list hands focus to the
+   heading rather than dropping it on `<body>`.
+
+`reorderCategory()` is idempotent, so `StateManager` calls `reorderPackedItems()` after
+re-applying ticks in both `generateList()` and `restoreCheckboxStates()`. None of this
+touches persisted state, so `SCHEMA_VERSION` is unchanged.
 
 #### **customItems.js** (Feature Module)
 - **Responsibility**: Custom items CRUD operations

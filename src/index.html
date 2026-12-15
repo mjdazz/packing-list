@@ -47,6 +47,61 @@
             display: none;
         }
 
+        /* Packed items: struck through and dimmed. Done in CSS rather than with a
+           JS-applied class so it lands in the same frame as the tick itself, and
+           still works if the reordering below is ever skipped. */
+        .checkbox-container input:checked~.item-name {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        /* Divider between what is left and what is already packed. Drawn with a
+           pseudo-element in the gap above the row, so it reads as a separator
+           rather than as a border on the row's own card. */
+        .packing-item.is-first-packed {
+            position: relative;
+        }
+
+        .packing-item.is-first-packed::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -0.5rem;
+            border-top: 1px dashed #d1d5db;
+        }
+
+        /* Completed categories fold down to their heading. */
+        .category-chevron {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .packing-category.is-collapsed .category-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .packing-category.is-collapsed .items-list {
+            display: none;
+        }
+
+        .category-check {
+            display: none;
+            color: #16a34a;
+        }
+
+        .packing-category.is-complete .category-check {
+            display: inline;
+        }
+
+        .category-complete-note {
+            display: none;
+        }
+
+        .packing-category.is-complete .category-complete-note {
+            display: inline;
+        }
+
         .checkbox-container input:checked~.checkmark:after {
             display: block;
         }
