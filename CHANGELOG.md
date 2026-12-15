@@ -4,6 +4,15 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **Dropped the project version.** `package.json` claimed `2.0.0`, set by hand in a
+  single commit in February 2026 and never touched since; there were no git tags, no
+  releases, and nothing in the code or UI read it. The site ships as one HTML page to
+  GitHub Pages and is never published to a registry, so the number carried no
+  information. `package.json` is now `private` with no `version`, and the lockfile and
+  `docs/ARCHITECTURE.md` follow. `CHANGELOG.md` remains the record of what changed.
+
 ### 🐛 Fixed
 
 - **The main "Generate Packing List" button was never translated.** `setLanguage()`

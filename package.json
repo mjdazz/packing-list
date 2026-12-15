@@ -1,6 +1,6 @@
 {
   "name": "smart-packing-list",
-  "version": "2.0.0",
+  "private": true,
   "description": "Smart packing list generator - A single-page application for creating customized travel packing lists",
   "type": "module",
   "scripts": {
