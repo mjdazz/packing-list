@@ -106,6 +106,7 @@ export const translations = {
         gym: 'Gym',
         sportswear: 'Sportswear',
         sportShoes: 'Sport shoes',
+        sportHeadphones: 'Sport headphones',
 
         // Weather options
         weatherWarm: '☀️ Warm',
@@ -283,6 +284,7 @@ export const translations = {
         gym: 'Fitnessstudio',
         sportswear: 'Sportkleidung',
         sportShoes: 'Sportschuhe',
+        sportHeadphones: 'Sportkopfhörer',
 
         // Weather options
         weatherWarm: '☀️ Warm',

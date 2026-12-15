@@ -6,6 +6,12 @@ All notable changes to the Smart Packing List Generator project.
 
 ### ✨ Added
 
+- **Sport headphones** are now part of the Gym kit, filed under the Gym category with the
+  rest of it. They are a separate item from the general-purpose Headphones that
+  Electronics always packs, not a rename, so both appear when Gym is selected.
+
+### ✨ Added
+
 - **Seven built-in "Quick Start" presets**: business overnight (1 night, hotel),
   business trip + gym (2 nights), spa weekend (3 nights, sauna), mountain hut (1 week,
   cold, hiking), beach holiday abroad (2 weeks), city break abroad (3 nights) and a

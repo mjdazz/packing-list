@@ -20,17 +20,26 @@ describe('Gym option', () => {
     expect(names(items)).not.toContain('Sport shoes')
   })
 
-  it('adds all four items when checked alone', () => {
+  it('adds all five items when checked alone', () => {
     const items = names(generatePackingList(form({ gym: true }), null))
     expect(items).toContain('Sportswear')
     expect(items).toContain('Sport shoes')
+    expect(items).toContain('Sport headphones')
     expect(items).toContain('Sauna towel')
     expect(items).toContain('Slippers')
   })
 
+  it('keeps sport headphones distinct from the general-purpose pair', () => {
+    const items = names(generatePackingList(form({ gym: true }), null))
+    // Electronics always packs 'Headphones'; these are a separate item, not a
+    // rename, so both must survive de-duplication.
+    expect(items).toContain('Sport headphones')
+    expect(items).toContain('Headphones')
+  })
+
   it('files its own items under the Gym category', () => {
     const items = generatePackingList(form({ gym: true }), null)
-    for (const name of ['Sportswear', 'Sport shoes']) {
+    for (const name of ['Sportswear', 'Sport shoes', 'Sport headphones']) {
       expect(find(items, name)[0].category).toBe('gym')
     }
   })

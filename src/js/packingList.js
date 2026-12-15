@@ -143,10 +143,11 @@ export function generatePackingList(formData, customItemsManager = null) {
   // between the two, and addItem() de-duplicates by resolved name keeping the
   // first occurrence. Running sauna first means that with both selected those
   // two stay under Sauna (the more specific context) and Gym contributes only
-  // the sportswear, rather than the list carrying each item twice.
+  // its own kit, rather than the list carrying each shared item twice.
   if (gym) {
     addItem('sportswear', 1, 'gym');
     addItem('sportShoes', 1, 'gym');
+    addItem('sportHeadphones', 1, 'gym');
     addItem('saunaTowel', 1, 'gym');
     addItem('slippers', 1, 'gym');
   }
