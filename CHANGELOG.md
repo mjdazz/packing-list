@@ -4,6 +4,17 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### 🐛 Fixed
+
+- **The main "Generate Packing List" button was never translated.** `setLanguage()`
+  routed both `<input type="submit|button">` and `<button>` to `element.value`. On a
+  `<button>` that sets the form-submission value, not the label, so `#generateBtn` — the
+  only element carrying `.i18n` directly on a button — stayed English in German. Buttons
+  are now labelled by `textContent`; inputs still use `.value`.
+- The template-name placeholder was hardcoded English and wired into no i18n path. It
+  now has a `templateNamePlaceholder` key in both tables, which also makes the
+  previously-dead placeholder branch of `setLanguage()` reachable.
+
 ### 🔄 Changed
 
 - **Immutability pass**, per the project's stated immutable-data rule:

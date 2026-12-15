@@ -136,6 +136,7 @@ export const translations = {
         saveTemplate: 'Save Current Settings',
         savedTemplates: 'Saved Templates',
         saveButton: 'Save',
+        templateNamePlaceholder: 'Template name...',
         loadButton: '📂 Load',
         deleteButton: '🗑️ Delete',
         noSavedTemplates: 'No saved templates',
@@ -300,6 +301,7 @@ export const translations = {
         saveTemplate: 'Aktuelle Einstellungen speichern',
         savedTemplates: 'Gespeicherte Vorlagen',
         saveButton: 'Speichern',
+        templateNamePlaceholder: 'Vorlagenname...',
         loadButton: '📂 Laden',
         deleteButton: '🗑️ Löschen',
         noSavedTemplates: 'Keine gespeicherten Vorlagen',
@@ -383,12 +385,15 @@ export function setLanguage(lang) {
             if (element.tagName === 'INPUT' && element.type !== 'submit' && element.type !== 'button') {
                 element.placeholder = translations[lang][key];
             }
-            // Check if the element is an input value (for buttons and submits)
-            else if ((element.tagName === 'INPUT' && (element.type === 'submit' || element.type === 'button')) ||
-                     element.tagName === 'BUTTON') {
+            // Only <input type="submit|button"> carries its label in .value; the
+            // placeholder branch above has already claimed every other input type.
+            else if (element.tagName === 'INPUT') {
                 element.value = translations[lang][key];
             }
-            // For all other elements, update the text content
+            // Everything else, <button> included, is labelled by its text content.
+            // <button> used to be routed to .value, which sets the form-submission
+            // value and leaves the label alone -- so #generateBtn, the only element
+            // carrying .i18n directly on a button, stayed English in German.
             else {
                 element.textContent = translations[lang][key];
             }
