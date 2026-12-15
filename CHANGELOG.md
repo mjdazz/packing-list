@@ -6,6 +6,22 @@ All notable changes to the Smart Packing List Generator project.
 
 ### 🐛 Fixed
 
+- **The checkmark tick rendered outside its box.** `.checkmark:after` is absolutely
+  positioned, but nothing gave `.checkmark` or `.checkbox-container` a positioning
+  context — the only `position` rules in the project were `.sr-only` and a print
+  override. The tick resolved against the initial containing block and appeared near the
+  top-left of the page. Added `position: relative` to `.checkmark`.
+- **Three trip-detail controls had no accessible name.** The labels for `#nights`,
+  `#weather` and `#accommodation` neither wrapped their control nor carried `for`, and the
+  controls had no `aria-label`, so screen readers announced an unlabelled spin button and
+  two unlabelled combo boxes. Added `for` attributes.
+- **`role="progressbar"` was on the moving fill rather than the track**, and was applied
+  only inside `updatePackedCount()` — so between the bar being revealed and the first
+  update it was exposed with no role at all. The role and `aria-valuemin`/`max` now live
+  in the markup on a `#progressTrack` element, with `aria-valuenow` updated in place. The
+  per-category bars, which previously had no role or `aria-value*` whatsoever, now get
+  them too.
+
 - **The ❄️ icon was deleted from the "Cold" weather option.** `setLanguage()` scraped the
   emoji prefix off each `<option>` with a regex covering `U+1F300–U+1F9FF` and
   `U+2600–U+26FF`. `❄` is **U+2744** (Dingbats), outside both ranges, so it matched

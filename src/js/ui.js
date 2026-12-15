@@ -16,6 +16,7 @@ export class UIManager {
       packedCount: document.getElementById('packedCount'),
       totalCount: document.getElementById('totalCount'),
       progressBar: document.getElementById('progressBar'),
+      progressTrack: document.getElementById('progressTrack'),
       progressFill: document.getElementById('progressFill'),
       packingStatusAnnouncement: document.getElementById('packingStatusAnnouncement')
     };
@@ -70,6 +71,11 @@ export class UIManager {
       // Create progress bar
       const progressBar = document.createElement('div');
       progressBar.className = 'w-full bg-gray-200 rounded-full h-1.5';
+      progressBar.setAttribute('role', 'progressbar');
+      progressBar.setAttribute('aria-valuenow', '0');
+      progressBar.setAttribute('aria-valuemin', '0');
+      progressBar.setAttribute('aria-valuemax', '100');
+      progressBar.setAttribute('aria-label', `${translatedCategory}: 0%`);
 
       // Built with DOM APIs rather than innerHTML: category can originate from
       // unvalidated stored data, and a quote would inject an attribute here.
@@ -136,12 +142,15 @@ export class UIManager {
 
     // Update progress bar
     const progress = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+    // The fill is the moving part; the role belongs on the track, and is declared
+    // in the markup so the bar is never exposed without one.
     this.elements.progressFill.style.width = `${progress}%`;
-    this.elements.progressFill.setAttribute('role', 'progressbar');
-    this.elements.progressFill.setAttribute('aria-valuenow', progress);
-    this.elements.progressFill.setAttribute('aria-valuemin', '0');
-    this.elements.progressFill.setAttribute('aria-valuemax', '100');
-    this.elements.progressFill.setAttribute('aria-label', `${t('srPackingProgress')}: ${progress}%`);
+    if (this.elements.progressTrack) {
+      this.elements.progressTrack.setAttribute('aria-valuenow', progress);
+      this.elements.progressTrack.setAttribute(
+        'aria-label', `${t('srPackingProgress')}: ${progress}%`
+      );
+    }
 
     // Update screen reader announcement
     if (this.elements.packingStatusAnnouncement) {
@@ -169,6 +178,13 @@ export class UIManager {
 
       if (progressElement) {
         progressElement.style.width = `${progress}%`;
+
+        const track = progressElement.parentElement;
+        if (track && track.getAttribute('role') === 'progressbar') {
+          track.setAttribute('aria-valuenow', progress);
+          const label = (track.getAttribute('aria-label') || '').replace(/: \d+%$/, '');
+          track.setAttribute('aria-label', `${label}: ${progress}%`);
+        }
 
         // Update category count
         const progressContainer = progressElement.closest('.mb-4');
