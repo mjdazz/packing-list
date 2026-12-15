@@ -145,6 +145,10 @@ export const translations = {
         confirmDeleteTemplate: 'Delete this template?',
         editItemPrompt: 'Edit item name:',
 
+        // Storage errors
+        storageQuotaError: 'Could not save: browser storage is full.',
+        storageSaveError: 'Could not save your packing list.',
+
         // Screen reader strings
         srPackItem: 'Pack',
         srPackingProgress: 'Packing progress',
@@ -298,6 +302,10 @@ export const translations = {
         confirmDeleteItem: 'Diesen eigenen Gegenstand löschen?',
         confirmDeleteTemplate: 'Diese Vorlage löschen?',
         editItemPrompt: 'Name des Gegenstands bearbeiten:',
+
+        // Storage errors
+        storageQuotaError: 'Speichern fehlgeschlagen: Browser-Speicher ist voll.',
+        storageSaveError: 'Packliste konnte nicht gespeichert werden.',
 
         // Screen reader strings
         srPackItem: 'Einpacken',

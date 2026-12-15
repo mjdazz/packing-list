@@ -2,6 +2,7 @@
 import { notify } from './notifications.js';
 import { escapeHtml } from './escapeHtml.js';
 import { t } from './i18n.js';
+import { validateTemplateShape, validateStoredArray } from './validation.js';
 
 export class TemplateManager {
   constructor() {
@@ -10,10 +11,24 @@ export class TemplateManager {
 
   loadTemplates() {
     try {
-      const data = localStorage.getItem('packingListTemplates');
-      return data ? JSON.parse(data) : [];
+      const raw = localStorage.getItem('packingListTemplates');
+      if (!raw) return [];
+
+      // Same gap as customPackingItems had: a stored "null"/"{}"/"5" parses
+      // fine and used to leave a non-array, breaking the whole feature.
+      const parsed = JSON.parse(raw);
+      const templates = validateStoredArray(parsed, validateTemplateShape);
+
+      const before = Array.isArray(parsed) ? parsed.length : -1;
+      if (templates.length !== before) {
+        this.templates = templates;
+        this.save();
+      }
+
+      return templates;
     } catch (e) {
       console.error('Error loading templates:', e);
+      localStorage.removeItem('packingListTemplates');
       return [];
     }
   }

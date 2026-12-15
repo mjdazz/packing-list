@@ -1,5 +1,6 @@
 // State management
-import { loadSavedState, saveState, debouncedSaveState } from './storage.js';
+import { loadSavedState, debouncedSaveState } from './storage.js';
+import { validateNights } from './validation.js';
 import { generatePackingList } from './packingList.js';
 
 export class StateManager {
@@ -11,7 +12,8 @@ export class StateManager {
 
   getFormData() {
     return {
-      nights: parseInt(document.getElementById('nights').value) || 3,
+      // `parseInt(x) || 3` let -3 through and rewrote 0 to 3, because 0 is falsy.
+      nights: validateNights(document.getElementById('nights').value),
       weather: document.getElementById('weather').value,
       beach: document.getElementById('beach').checked,
       sauna: document.getElementById('sauna').checked,
