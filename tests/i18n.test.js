@@ -82,3 +82,38 @@ describe('t()', () => {
     expect(t('definitelyMissingKey', 'de')).toBe('definitelyMissingKey')
   })
 })
+
+describe('element labelling by tag', () => {
+  beforeEach(() => {
+    document.body.innerHTML = `
+      <button id="languageToggle"><span class="en"></span><span class="de"></span></button>
+      <button id="generateBtn" class="i18n" data-key="generateButton">
+        ✨ Generate Packing List ✨
+      </button>
+      <input id="submitInput" class="i18n" type="submit" data-key="saveButton" value="Save" />
+      <input id="textInput" class="i18n" type="text" data-key="templateNamePlaceholder" />`
+  })
+
+  it('labels a <button> by its text content, not its value', () => {
+    // .value on a <button> is its form-submission value, not its label. Routing
+    // buttons there left the main call-to-action permanently English.
+    setLanguage('de')
+    expect(document.getElementById('generateBtn').textContent.trim())
+      .toBe(translations.de.generateButton)
+
+    setLanguage('en')
+    expect(document.getElementById('generateBtn').textContent.trim())
+      .toBe(translations.en.generateButton)
+  })
+
+  it('still labels <input type="submit"> by value', () => {
+    setLanguage('de')
+    expect(document.getElementById('submitInput').value).toBe(translations.de.saveButton)
+  })
+
+  it('still sets the placeholder on a text input', () => {
+    setLanguage('de')
+    expect(document.getElementById('textInput').placeholder)
+      .toBe(translations.de.templateNamePlaceholder)
+  })
+})
