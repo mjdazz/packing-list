@@ -54,17 +54,30 @@ export class CustomItemsManager {
       createdAt: Date.now()
     };
 
-    this.customItems.push(item);
+    this.customItems = [...this.customItems, item];
     this.save();
     this.render();
     return item;
   }
 
   editItem(id, updates) {
-    const item = this.customItems.find(i => i.id === id);
-    if (!item) return false;
+    if (!this.customItems.some(i => i.id === id)) return false;
 
-    Object.assign(item, updates, { updatedAt: Date.now() });
+    // Replace rather than Object.assign onto the stored object, and allow-list
+    // the updatable fields -- the old version let a caller rewrite `id`.
+    const { name, quantity, category } = updates;
+    this.customItems = this.customItems.map(item =>
+      item.id === id
+        ? validateItemShape({
+          ...item,
+          ...(name !== undefined ? { name } : {}),
+          ...(quantity !== undefined ? { quantity } : {}),
+          ...(category !== undefined ? { category } : {}),
+          updatedAt: Date.now()
+        }) ?? item
+        : item
+    );
+
     this.save();
     this.render();
     return true;
@@ -171,7 +184,7 @@ export class CustomItemsManager {
   attachItemEventListeners() {
     document.querySelectorAll('.delete-custom-item').forEach(btn => {
       btn.addEventListener('click', (e) => {
-        const id = e.target.dataset.id;
+        const id = e.currentTarget.dataset.id;
         if (confirm(t('confirmDeleteItem'))) {
           this.deleteItem(id);
 
@@ -185,7 +198,7 @@ export class CustomItemsManager {
 
     document.querySelectorAll('.edit-custom-item').forEach(btn => {
       btn.addEventListener('click', (e) => {
-        const id = e.target.dataset.id;
+        const id = e.currentTarget.dataset.id;
         const item = this.customItems.find(i => i.id === id);
         if (item) {
           // Simple inline edit - could be enhanced with modal

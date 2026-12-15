@@ -79,7 +79,7 @@ export class TemplateManager {
       createdAt: Date.now()
     };
 
-    this.templates.push(template);
+    this.templates = [...this.templates, template];
     this.save();
     this.renderTemplateList();
 
@@ -155,8 +155,11 @@ export class TemplateManager {
       return;
     }
 
-    const html = this.templates
-      .sort((a, b) => b.createdAt - a.createdAt)
+    const html = [...this.templates]
+      // Copy first: sort() is in-place, so rendering used to reorder the
+      // canonical array, which the next save() then persisted. A template
+      // without createdAt also made the comparator return NaN.
+      .sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0))
       .map(template => `
         <div class="p-3 bg-gray-50 rounded border border-gray-200">
           <div class="mb-2">
@@ -229,7 +232,7 @@ export class TemplateManager {
 
     loadButtons.forEach(btn => {
       btn.addEventListener('click', (e) => {
-        const id = e.target.dataset.id;
+        const id = e.currentTarget.dataset.id;
         if (this.loadTemplate(id)) {
           notify.success('Template loaded successfully!');
         }
@@ -238,7 +241,7 @@ export class TemplateManager {
 
     deleteButtons.forEach(btn => {
       btn.addEventListener('click', (e) => {
-        const id = e.target.dataset.id;
+        const id = e.currentTarget.dataset.id;
         const template = this.templates.find(t => t.id === id);
         if (template && confirm(`${t('confirmDeleteTemplate')} "${template.name}"`)) {
           this.deleteTemplate(id);

@@ -116,7 +116,7 @@ class StateManager {
 #### **storage.js** (Storage Layer)
 - **Responsibility**: localStorage abstraction with validation
 - **Key Features**:
-  - Schema versioning (current: v1)
+  - Schema versioning (current: v2)
   - JSON validation before parsing
   - Error handling for corrupted data
   - Quota exceeded handling
@@ -127,12 +127,16 @@ class StateManager {
   - `debouncedSaveState(state)` - Debounced save
 
 ```javascript
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 const stateSchema = {
   version: SCHEMA_VERSION,
   formData: { /* form fields */ },
-  checkedItems: []
+  items: [],
+  // v2: identity keys (`category:name`), not positional booleans. The list is
+  // regenerated from formData on load, so positions shift and ticks land on
+  // the wrong items. v1 data cannot be migrated and is discarded.
+  checkedItems: ['clothing:Shirts', 'personal:Toothbrush']
 };
 ```
 
@@ -171,7 +175,7 @@ class UIManager {
 
 #### **customItems.js** (Feature Module)
 - **Responsibility**: Custom items CRUD operations
-- **Storage**: Separate localStorage key `packingListCustomItems`
+- **Storage**: Separate localStorage key `customPackingItems`
 - **Key Features**:
   - Add/edit/delete custom items
   - Category assignment
@@ -414,7 +418,7 @@ localStorage['packingListState'] = {
 }
 
 // 2. Custom items
-localStorage['packingListCustomItems'] = [
+localStorage['customPackingItems'] = [
   {
     id: "uuid-1",
     name: "Camera tripod",
@@ -877,7 +881,7 @@ async restoreState() {
 
 **Implementation**:
 ```javascript
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 if (state.version !== SCHEMA_VERSION) {
   console.warn('Schema version mismatch, clearing state');
