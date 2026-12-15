@@ -105,13 +105,27 @@ main.js
 ```javascript
 class StateManager {
   constructor(uiManager, customItemsManager)
-  setupEventListeners()        // Attach form and checkbox listeners
-  generateList()                // Generate packing list
+  getFormData()                 // Read the trip form (nights clamped 1-365)
+  setupEventListeners()         // Attach form, generate and reset listeners
+  generateList()                // Generate the list, carrying ticks across
+  resetProgress()               // Untick everything, keeping list and settings
   async restoreState()          // Restore from localStorage
+  restoreFormInputs(formData)   // Write a saved form state back to the controls
+  getCheckedKeys()              // Identity keys of every ticked item
+  applyCheckedKeys(keys)        // Re-tick by identity
+  restoreCheckboxStates(keys)   // applyCheckedKeys + reorder + recount
   waitForDOMReady()             // Ensures DOM is ready (uses RAF)
-  saveState()                   // Debounced save to localStorage
+  save()                        // Debounced save to localStorage
 }
 ```
+
+> **Maintenance hazard.** The list of form controls is written out by hand in **four**
+> places — `getFormData()`, `restoreFormInputs()` and `setupEventListeners()` here, plus
+> `saveTemplate()` in `templates.js`. Omitting a new flag from any of them fails
+> *silently*: the setting is captured and then quietly dropped on reload, or is missing
+> from every saved template. `tests/state.dataloss.test.js` guards this by deriving its
+> expectations from `getFormData()` itself, so a flag added later is covered without
+> touching the tests.
 
 #### **storage.js** (Storage Layer)
 - **Responsibility**: localStorage abstraction with validation
@@ -1267,7 +1281,7 @@ This architecture achieves the project's goals:
 ✅ **Single-page application** (via Vite + vite-plugin-singlefile)
 ✅ **Containerized development** (Docker-based builds, no local dependencies)
 ✅ **Modern development experience** (ES6 modules, HMR)
-✅ **Maintainable codebase** (12 modules, 415-line HTML, clear separation)
+✅ **Maintainable codebase** (12 modules, 421-line HTML, clear separation)
 ✅ **Accessible** (WCAG AA compliant)
 ✅ **Performant** (debouncing, caching, optimized rendering)
 ✅ **Deployable to GitHub Pages** (automated CI/CD)

@@ -6,6 +6,16 @@ All notable changes to the Smart Packing List Generator project.
 
 ### ✨ Added
 
+- **Reset button.** Sits next to the "x of y packed" counter and unpacks everything, so
+  the same trip can be run again from scratch. Rows return to generated order and any
+  category that had folded itself away on completion reopens.
+
+  It clears checkmarks **only** — trip settings, custom items and saved templates are
+  untouched — so there is nothing to lose and it acts immediately, with no confirmation
+  dialog.
+
+### ✨ Added
+
 - **Work trip option.** A new activity toggle that packs a work notebook, meeting
   headphones, a work phone and an access badge under a new **Work** category. Both
   business-trip presets switch it on.

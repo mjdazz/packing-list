@@ -19,6 +19,7 @@ export const translations = {
         yourPackingList: '📋 Your Packing List',
         of: 'of',
         packed: 'packed',
+        resetButton: '↺ Reset',
         enterDetails: 'Enter your trip details and generate your packing list ✨',
 
         // Packing list items
@@ -203,6 +204,7 @@ export const translations = {
         yourPackingList: '📋 Deine Packliste',
         of: 'von',
         packed: 'gepackt',
+        resetButton: '↺ Zurücksetzen',
         enterDetails: 'Gib deine Reisedaten ein und generiere deine Packliste ✨',
 
         // Packing list items
