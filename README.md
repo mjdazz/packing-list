@@ -9,7 +9,7 @@ A modern, accessible single-page application that generates customized packing l
   - Trip duration (nights)
   - Weather conditions (warm/medium/cold)
   - Accommodation type (hotel, hostel, mountain cabin, holiday home)
-  - Activities (beach, sauna, hiking, climbing, photography)
+  - Activities (beach, sauna, gym, hiking, climbing, photography)
   - Travel details (abroad, flight, washing machine availability)
 
 ### New in Version 2.0

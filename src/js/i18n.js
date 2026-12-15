@@ -102,6 +102,11 @@ export const translations = {
         condoms: 'Condoms',
         hdmiCable: 'HDMI cable',
 
+        // Gym
+        gym: 'Gym',
+        sportswear: 'Sportswear',
+        sportShoes: 'Sport shoes',
+
         // Weather options
         weatherWarm: '☀️ Warm',
         weatherMedium: '🌤️ Medium',
@@ -118,6 +123,7 @@ export const translations = {
         categoryTravel: 'Travel',
         categoryAccommodation: 'Accommodation',
         categoryMisc: 'Miscellaneous',
+        categoryGym: 'Gym',
 
         // Accommodation types
         accommodationHotel: 'Hotel',
@@ -260,6 +266,11 @@ export const translations = {
         condoms: 'Kondome',
         hdmiCable: 'HDMI-Kabel',
 
+        // Gym
+        gym: 'Fitnessstudio',
+        sportswear: 'Sportkleidung',
+        sportShoes: 'Sportschuhe',
+
         // Weather options
         weatherWarm: '☀️ Warm',
         weatherMedium: '🌤️ Mittel',
@@ -276,6 +287,7 @@ export const translations = {
         categoryTravel: 'Reise',
         categoryAccommodation: 'Unterkunft',
         categoryMisc: 'Verschiedenes',
+        categoryGym: 'Fitnessstudio',
 
         // Accommodation types
         accommodationHotel: 'Hotel',
@@ -316,6 +328,15 @@ export const translations = {
         srLoadTemplate: 'Vorlage laden',
         srDeleteTemplate: 'Vorlage löschen'
     }
+};
+
+// Explicit singular -> plural key map for item names whose plural is not just
+// the singular plus "s". The old naive rule derived `pairOfShortss`, which does
+// not exist, so authored plurals like `pairsOfShorts` were unreachable and
+// multi-quantity items rendered in the singular.
+export const pluralKeys = {
+    pairOfShorts: 'pairsOfShorts',
+    pairOfPants: 'pairsOfPants'
 };
 
 // Current language, for modules that render strings outside the .i18n sweep.

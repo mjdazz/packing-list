@@ -8,7 +8,7 @@ function mountForm({ nights = 3, beach = false } = {}) {
     <input type="number" id="nights" value="${nights}">
     <select id="weather"><option value="medium" selected>Medium</option></select>
     <select id="accommodation"><option value="hotel" selected>Hotel</option></select>
-    ${['beach', 'sauna', 'hiking', 'climbing', 'abroad', 'flight', 'fotos', 'washing_machine']
+    ${['beach', 'sauna', 'gym', 'hiking', 'climbing', 'abroad', 'flight', 'fotos', 'washing_machine']
       .map(id => `<input type="checkbox" id="${id}" ${id === 'beach' && beach ? 'checked' : ''}>`)
       .join('')}
     <button id="generateBtn"></button>

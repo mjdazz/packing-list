@@ -4,6 +4,29 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Gym option.** A new activity toggle that adds sportswear, sport shoes, a sauna towel
+  and slippers, under a new "Gym" category (translated in both languages). The sauna
+  towel and slippers are shared with the Sauna option; the Gym block runs after Sauna so
+  that with both selected those two stay under Sauna — the more specific context — and
+  Gym contributes only the sportswear, with nothing listed twice.
+
+### 🐛 Fixed
+
+- **Multi-quantity items rendered in the singular.** The plural key was derived as
+  `key + 's'`, so `pairOfShorts` looked up `pairOfShortss` and the authored
+  `pairsOfShorts` / `Kurze Hosen` strings were unreachable. A 10-night trip without a
+  washing machine showed "Pair of shorts (2)". Added an explicit `pluralKeys` map, and
+  removed the dead `y → ies` branch plus the `else if` that repeated the lookup that had
+  just failed.
+- **Custom items bypassed the duplicate check.** They were pushed straight onto the item
+  array rather than going through the helper that de-duplicates by name, so a custom item
+  named "Phone" produced two independent "Phone" checkboxes and inflated the total.
+- **Earplugs were filed under Accommodation by the flight block**, so flight + hotel
+  rendered an "Accommodation" section containing nothing but earplugs. They are now a
+  travel item.
+
 ### ⚠️ Breaking
 
 - **`packingListState` schema bumped to v2.** `checkedItems` changed from a positional
