@@ -4,6 +4,14 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### 🗑️ Removed
+
+- **Print support, in full.** The Print button, `src/js/export.js`, `src/styles/print.css`
+  and the `printButton` translations are gone, along with every reference to them in
+  `README.md`, `docs/ARCHITECTURE.md` and `CLAUDE.md`. Browsers can still print the page;
+  it will simply include the controls, since the `@media print` rules that hid them went
+  with it.
+
 ### 🔄 Changed
 
 - **Dropped the project version.** `package.json` claimed `2.0.0`, set by hand in a

@@ -23,8 +23,8 @@ This is a **single-page application** and must remain one forever. Do not split 
 ## Structure
 
 - `src/index.html` — the single page
-- `src/js/` — ES6 modules (main, state, storage, packingList, ui, customItems, templates, export, notifications, validation, i18n)
-- `src/styles/` — accessibility and print CSS
+- `src/js/` — ES6 modules (main, state, storage, packingList, ui, customItems, templates, notifications, validation, i18n)
+- `src/styles/` — TailwindCSS entry and accessibility CSS
 - `dist/` — build output (single inlined HTML file)
 
 ## Build

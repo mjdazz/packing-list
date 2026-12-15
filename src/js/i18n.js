@@ -140,7 +140,6 @@ export const translations = {
         loadButton: '📂 Load',
         deleteButton: '🗑️ Delete',
         noSavedTemplates: 'No saved templates',
-        printButton: '🖨️ Print',
 
         // Custom items
         customItems: '✏️ Custom Items',
@@ -305,7 +304,6 @@ export const translations = {
         loadButton: '📂 Laden',
         deleteButton: '🗑️ Löschen',
         noSavedTemplates: 'Keine gespeicherten Vorlagen',
-        printButton: '🖨️ Drucken',
 
         // Custom items
         customItems: '✏️ Eigene Gegenstände',

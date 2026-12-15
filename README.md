@@ -12,10 +12,9 @@ A modern, accessible single-page application that generates customized packing l
   - Activities (beach, sauna, gym, hiking, climbing, photography)
   - Travel details (abroad, flight, washing machine availability)
 
-### New in Version 2.0
+### Additional Features
 - **Custom Items**: Add, edit, and delete your own packing items
 - **Templates**: Save and load trip configurations for reuse
-- **Print Support**: Print-friendly formatted packing lists
 - **Toast Notifications**: Modern, non-intrusive user feedback
 - **Full Accessibility**: WCAG AA compliant with keyboard navigation and screen reader support
 - **Session Persistence**: Automatically saves your progress with validated storage
@@ -83,14 +82,12 @@ packing-list/
 │   │   ├── ui.js               # DOM manipulation
 │   │   ├── customItems.js      # Custom items manager
 │   │   ├── templates.js        # Template system
-│   │   ├── export.js           # Print functionality
 │   │   ├── notifications.js    # Toast notifications
 │   │   ├── validation.js       # Input validation
 │   │   └── i18n.js             # Internationalization
 │   └── styles/
 │       ├── tailwind.css        # TailwindCSS entry (@import "tailwindcss")
-│       ├── accessibility.css   # Accessibility styles
-│       └── print.css           # Print-friendly styles
+│       └── accessibility.css   # Accessibility styles
 ├── dist/                       # Build output (single HTML file)
 ├── vite.config.js              # Build configuration
 ├── package.json                # Dependencies
@@ -122,13 +119,6 @@ packing-list/
 3. Name your template (e.g., "Beach Weekend")
 4. Click "Load" button to restore saved templates
 5. Templates include form settings and custom items
-
-### Printing
-
-1. Generate your packing list
-2. Click "Print" button
-3. Print or save as PDF
-4. Clean, formatted output without UI elements
 
 ## 🔧 Technology Stack
 
@@ -184,7 +174,6 @@ Manual testing checklist:
 - [ ] Keyboard navigation works throughout
 - [ ] Screen reader announces changes
 - [ ] Mobile layout is usable
-- [ ] Print layout is clean
 - [ ] Both languages work correctly
 
 ### Automated Checks
@@ -248,4 +237,6 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for technical details about t
 
 ---
 
-**Version 2.0** - Fully refactored with modern architecture and enhanced features
+See [CHANGELOG.md](./CHANGELOG.md) for what has changed. The project carries no
+version number: it ships as a single HTML page to GitHub Pages and is never published
+to a registry.

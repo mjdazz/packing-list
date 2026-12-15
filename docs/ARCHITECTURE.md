@@ -51,7 +51,6 @@ src/js/
 ├── ui.js                # DOM manipulation & rendering
 ├── customItems.js       # Custom items feature manager
 ├── templates.js         # Template save/load system
-├── export.js            # Print functionality
 ├── notifications.js     # Toast notification system
 ├── validation.js        # Input validation utilities
 └── i18n.js              # Internationalization
@@ -71,9 +70,8 @@ main.js
   ├─> customItems.js
   │     ├─> storage.js
   │     └─> notifications.js
-  ├─> templates.js
-  │     └─> notifications.js
-  └─> export.js
+  └─> templates.js
+        └─> notifications.js
 ```
 
 ### Module Descriptions
@@ -242,14 +240,6 @@ class NotificationManager {
   info(message)                 // Convenience method
 }
 ```
-
-#### **export.js** (Feature Module)
-- **Responsibility**: Print functionality
-- **Key Features**:
-  - Print dialog trigger
-  - Uses print.css for styling
-  - Trip summary header in print view
-- **Exports**: `setupExport()` function
 
 #### **validation.js** (Utility Module)
 - **Responsibility**: Input validation
@@ -527,7 +517,7 @@ npm run build (in container)
         ├─> Resolve module imports
         │     ├─> main.js → all dependencies
         │     ├─> TailwindCSS compilation
-        │     └─> tailwind.css + accessibility.css + print.css
+        │     └─> tailwind.css + accessibility.css
         ├─> Bundle JavaScript (ES modules → single bundle)
         ├─> Minify JavaScript
         ├─> Minify CSS
@@ -1231,11 +1221,11 @@ This architecture achieves the project's goals:
 ✅ **Single-page application** (via Vite + vite-plugin-singlefile)
 ✅ **Containerized development** (Docker-based builds, no local dependencies)
 ✅ **Modern development experience** (ES6 modules, HMR)
-✅ **Maintainable codebase** (11 modules, 268-line HTML, clear separation)
+✅ **Maintainable codebase** (11 modules, 349-line HTML, clear separation)
 ✅ **Accessible** (WCAG AA compliant)
 ✅ **Performant** (debouncing, caching, optimized rendering)
 ✅ **Deployable to GitHub Pages** (automated CI/CD)
-✅ **Feature-rich** (custom items, templates, print, i18n)
+✅ **Feature-rich** (custom items, templates, i18n)
 
 The architecture is extensible for future enhancements while maintaining simplicity and adhering to web standards.
 
