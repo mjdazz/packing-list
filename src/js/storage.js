@@ -2,7 +2,10 @@
 import { notify } from './notifications.js';
 import { t } from './i18n.js';
 
-const SCHEMA_VERSION = 1;
+// v2: checkedItems changed from a positional boolean array to an array of
+// `category:name` identity keys. Positional data cannot be migrated -- the
+// mismatch branch in loadSavedState() discards it, which is the intended path.
+const SCHEMA_VERSION = 2;
 
 export function loadSavedState() {
   try {
@@ -38,7 +41,8 @@ function validateStateSchema(state) {
     state.version === SCHEMA_VERSION &&
     typeof state.formData === 'object' &&
     Array.isArray(state.items) &&
-    Array.isArray(state.checkedItems)
+    Array.isArray(state.checkedItems) &&
+    state.checkedItems.every(key => typeof key === 'string')
   );
 }
 

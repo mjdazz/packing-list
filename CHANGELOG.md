@@ -4,6 +4,39 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### ⚠️ Breaking
+
+- **`packingListState` schema bumped to v2.** `checkedItems` changed from a positional
+  boolean array to an array of `category:name` identity keys. Positional data cannot be
+  migrated, so **saved packing progress is discarded once on upgrade** — the existing
+  version-mismatch branch clears it cleanly. Custom items and templates are unaffected.
+
+### 🐛 Fixed
+
+- **Packed checkmarks landed on the wrong items.** `checkedItems` was saved by position
+  while the list is regenerated from `formData` on load. Changing an activity saved the
+  new `formData` alongside the old booleans without regenerating, so on the next load the
+  list was a different length and every tick shifted. Ticking "Passport" and "Phone",
+  then unticking Beach, resurfaced as an arbitrary set of items marked packed. State is
+  now keyed by item identity, so items that disappear simply drop out.
+- **Every regeneration silently wiped all packing progress.** `displayPackingList()`
+  clears the list and rebuilds each checkbox unticked, and nothing re-applied the saved
+  state. Packing 30 of 40 items and then adding one custom item — or just switching
+  language — lost all 30 with no warning, and the zeroed state was then persisted.
+  Progress is now carried across by identity.
+- **Loading a template erased every custom item.** `loadTemplate()` assigned
+  `customItems = []` and saved, with no merge and no confirmation (unlike delete, which
+  does confirm). Template items are now merged into the existing ones, de-duplicated by
+  name. `CustomItemsManager` gained `setItems()`/`mergeItems()` so `TemplateManager` no
+  longer reaches into its array.
+- **Loading a template did not survive a reload.** Programmatic `.value`/`.checked`
+  assignment fires no `change` event and `loadTemplate()` never saved, so
+  `packingListState` kept the pre-template `formData` and the next refresh silently
+  reverted the template. It now persists.
+- Template checklists are stored as identity keys too, and the `setTimeout(…, 100)` race
+  in `loadTemplate()` was replaced with the double-`requestAnimationFrame` wait that
+  `StateManager.waitForDOMReady()` already used.
+
 ### ✨ Added
 
 - **`src/js/validation.js`** — documented in README.md and docs/ARCHITECTURE.md since 2.0

@@ -13,7 +13,7 @@ describe('storage', () => {
 
     it('returns valid state', () => {
       const state = {
-        version: 1,
+        version: 2,
         formData: { nights: 3 },
         items: [],
         checkedItems: []
@@ -41,26 +41,26 @@ describe('storage', () => {
     })
 
     it('returns null when structure is invalid', () => {
-      const state = { version: 1, formData: 'not an object' }
+      const state = { version: 2, formData: 'not an object' }
       localStorage.setItem('packingListState', JSON.stringify(state))
       expect(loadSavedState()).toBeNull()
     })
 
     it('clears storage when structure is invalid', () => {
-      const state = { version: 1, formData: 'not an object' }
+      const state = { version: 2, formData: 'not an object' }
       localStorage.setItem('packingListState', JSON.stringify(state))
       loadSavedState()
       expect(localStorage.getItem('packingListState')).toBeNull()
     })
 
     it('rejects state missing items array', () => {
-      const state = { version: 1, formData: {}, checkedItems: [] }
+      const state = { version: 2, formData: {}, checkedItems: [] }
       localStorage.setItem('packingListState', JSON.stringify(state))
       expect(loadSavedState()).toBeNull()
     })
 
     it('rejects state missing checkedItems array', () => {
-      const state = { version: 1, formData: {}, items: [] }
+      const state = { version: 2, formData: {}, items: [] }
       localStorage.setItem('packingListState', JSON.stringify(state))
       expect(loadSavedState()).toBeNull()
     })
@@ -71,7 +71,7 @@ describe('storage', () => {
       const state = { formData: { nights: 5 }, items: [], checkedItems: [] }
       saveState(state)
       const saved = JSON.parse(localStorage.getItem('packingListState'))
-      expect(saved.version).toBe(1)
+      expect(saved.version).toBe(2)
       expect(saved.timestamp).toBeDefined()
       expect(saved.formData.nights).toBe(5)
     })
@@ -100,14 +100,14 @@ describe('storage', () => {
       const state = {
         formData: { nights: 7, weather: 'cold' },
         items: [{ name: 'test', quantity: 1 }],
-        checkedItems: [true, false, true]
+        checkedItems: ['clothing:Shirt', 'personal:Toothbrush']
       }
       saveState(state)
       const loaded = loadSavedState()
       expect(loaded.formData).toEqual(state.formData)
       expect(loaded.items).toEqual(state.items)
       expect(loaded.checkedItems).toEqual(state.checkedItems)
-      expect(loaded.version).toBe(1)
+      expect(loaded.version).toBe(2)
       expect(loaded.timestamp).toBeGreaterThan(0)
     })
   })
@@ -155,5 +155,44 @@ describe('storage', () => {
 
       vi.useRealTimers()
     })
+  })
+})
+
+describe('schema v2 checkedItems', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('rejects the v1 positional boolean array', () => {
+    // v1 stored [true, false, true]; those positions cannot be migrated to
+    // identity keys, so the state must be discarded rather than misapplied.
+    localStorage.setItem('packingListState', JSON.stringify({
+      version: 2, formData: {}, items: [], checkedItems: [true, false, true]
+    }))
+    expect(loadSavedState()).toBeNull()
+  })
+
+  it('discards a v1 state outright on version mismatch', () => {
+    localStorage.setItem('packingListState', JSON.stringify({
+      version: 1, formData: { nights: 5 }, items: [], checkedItems: [true, true]
+    }))
+    expect(loadSavedState()).toBeNull()
+    expect(localStorage.getItem('packingListState')).toBeNull()
+  })
+
+  it('accepts an array of identity keys', () => {
+    const state = {
+      version: 2,
+      formData: { nights: 3 },
+      items: [],
+      checkedItems: ['clothing:Shirt', 'beach:Towel']
+    }
+    localStorage.setItem('packingListState', JSON.stringify(state))
+    expect(loadSavedState().checkedItems).toEqual(['clothing:Shirt', 'beach:Towel'])
+  })
+
+  it('rejects a mixed array', () => {
+    localStorage.setItem('packingListState', JSON.stringify({
+      version: 2, formData: {}, items: [], checkedItems: ['clothing:Shirt', true]
+    }))
+    expect(loadSavedState()).toBeNull()
   })
 })

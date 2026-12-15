@@ -80,6 +80,29 @@ export class CustomItemsManager {
     return this.customItems;
   }
 
+  /**
+   * Replace the whole collection. Exposed so TemplateManager no longer has to
+   * assign to `.customItems` and push into it from outside.
+   */
+  setItems(items) {
+    this.customItems = validateStoredArray(items, validateItemShape);
+    this.save();
+    this.render();
+  }
+
+  /** Add items that are not already present by name (case-insensitive). */
+  mergeItems(items) {
+    const existing = new Set(this.customItems.map(i => i.name.toLowerCase()));
+    const additions = validateStoredArray(items, validateItemShape)
+      .filter(item => !existing.has(item.name.toLowerCase()))
+      .map(item => ({ ...item, id: crypto.randomUUID() }));
+
+    this.customItems = [...this.customItems, ...additions];
+    this.save();
+    this.render();
+    return additions.length;
+  }
+
   render() {
     const container = document.getElementById('customItemsList');
     if (!container) return;
