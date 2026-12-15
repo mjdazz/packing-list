@@ -5,6 +5,7 @@ import { translations } from '../src/js/i18n.js'
 function form(overrides = {}) {
   return {
     nights: 3, weather: 'medium', beach: false, sauna: false, gym: false,
+    work_trip: false,
     hiking: false, climbing: false, abroad: false, flight: false, fotos: false,
     accommodation: 'hotel', washing_machine: false, ...overrides
   }
@@ -76,7 +77,7 @@ describe('Gym and Sauna do not duplicate shared items', () => {
   })
 
   it('has no duplicates across every activity combination', () => {
-    const flags = ['beach', 'sauna', 'gym', 'hiking', 'climbing', 'abroad', 'flight', 'fotos']
+    const flags = ['beach', 'sauna', 'gym', 'work_trip', 'hiking', 'climbing', 'abroad', 'flight', 'fotos']
     for (let mask = 0; mask < (1 << flags.length); mask += 37) {
       const overrides = Object.fromEntries(
         flags.map((f, i) => [f, Boolean(mask & (1 << i))])

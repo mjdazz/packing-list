@@ -9,7 +9,7 @@ A modern, accessible single-page application that generates customized packing l
   - Trip duration (nights)
   - Weather conditions (warm/medium/cold)
   - Accommodation type (hotel, hostel, mountain cabin, holiday home)
-  - Activities (beach, sauna, gym, hiking, climbing, photography)
+  - Activities (beach, sauna, gym, work trip, hiking, climbing, photography)
   - Travel details (abroad, flight, washing machine availability)
 
 ### Additional Features
@@ -17,7 +17,9 @@ A modern, accessible single-page application that generates customized packing l
 - **Templates**: Save and load trip configurations for reuse
 - **Quick Start Presets**: Seven built-in trips (business overnight, business + gym,
   spa weekend, mountain hut, beach holiday, city break, climbing weekend) loadable
-  in one click
+  in one click. Both business trips switch the Work trip option on.
+- **Work Trip Option**: Packs a work notebook, meeting headphones, a work phone and an
+  access badge under their own Work category, alongside your personal devices
 - **Toast Notifications**: Modern, non-intrusive user feedback
 - **Full Accessibility**: WCAG AA compliant with keyboard navigation and screen reader support
 - **Session Persistence**: Automatically saves your progress with validated storage

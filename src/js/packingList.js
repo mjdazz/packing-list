@@ -8,6 +8,7 @@ export function generatePackingList(formData, customItemsManager = null) {
     beach,
     sauna,
     gym,
+    work_trip,
     hiking,
     climbing,
     abroad,
@@ -152,6 +153,19 @@ export function generatePackingList(formData, customItemsManager = null) {
     addItem('slippers', 1, 'gym');
   }
 
+  // Work trip items.
+  //
+  // Additive by design: the Electronics block below always packs a notebook,
+  // headphones and a phone, and these do not replace them -- a work trip lists
+  // both the personal and the work device. De-duplication is by resolved name,
+  // and these names differ, so nothing is swallowed either way.
+  if (work_trip) {
+    addItem('workNotebook', 1, 'work');
+    addItem('meetingHeadphones', 1, 'work');
+    addItem('workPhone', 1, 'work');
+    addItem('accessBadge', 1, 'work');
+  }
+
   // Hiking items
   if (hiking) {
     addItem('hikingBoots', 1, 'hiking');
@@ -269,5 +283,6 @@ export const categoryTranslations = {
   'travel': 'categoryTravel',
   'accommodation': 'categoryAccommodation',
   'misc': 'categoryMisc',
-  'gym': 'categoryGym'
+  'gym': 'categoryGym',
+  'work': 'categoryWork'
 };

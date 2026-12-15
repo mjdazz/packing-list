@@ -460,7 +460,7 @@ describe('generatePackingList', () => {
     })
 
     it('has exactly 11 entries', () => {
-      expect(Object.keys(categoryTranslations)).toHaveLength(11)
+      expect(Object.keys(categoryTranslations)).toHaveLength(12)
     })
   })
 
