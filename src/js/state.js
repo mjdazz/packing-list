@@ -125,6 +125,19 @@ export class StateManager {
     this.uiManager.updatePackedCount();
   }
 
+  /**
+   * Untick everything, keeping the generated list, the trip settings, the custom
+   * items and the saved templates. Rows return to generated order, and a category
+   * that had auto-collapsed on completion reopens -- updatePackedCount() sees the
+   * transition out of 100% and expands it, so that needs no special handling here.
+   */
+  resetProgress() {
+    this.applyCheckedKeys([]);
+    this.uiManager.reorderPackedItems();
+    this.uiManager.updatePackedCount();
+    this.save();
+  }
+
   save() {
     const formData = this.getFormData();
     // Identity keys rather than positions: the list is regenerated from
@@ -154,6 +167,12 @@ export class StateManager {
         element.addEventListener('change', () => this.save());
       }
     });
+
+    // Reset button -- clears progress only, so it acts immediately with no confirm
+    const resetBtn = document.getElementById('resetBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => this.resetProgress());
+    }
 
     // Generate button
     const generateBtn = document.getElementById('generateBtn');

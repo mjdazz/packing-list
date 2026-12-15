@@ -31,6 +31,7 @@ A modern, accessible single-page application that generates customized packing l
 - 📊 Real-time progress tracking by category
 - ✅ Packed items strike through and sink to the bottom of their category, and a
   category folds away once it is finished, so what is left is always on top
+- ↺ One-press reset to unpack everything and run the same trip again
 - 💾 Automatic state persistence
 - 🎨 Clean, modern interface
 
@@ -113,6 +114,9 @@ packing-list/
    bottom of its category, so the top of every group is what you still need
 5. Track progress with visual indicators. A category that reaches 100% folds down to
    its heading; click the heading to reopen it, or untick an item and it reopens itself
+6. Press **Reset** next to the counter to unpack everything and start the same trip
+   again. It clears checkmarks only — your trip settings, custom items and saved
+   templates are untouched, so there is nothing to confirm
 
 ### Quick Start Presets
 

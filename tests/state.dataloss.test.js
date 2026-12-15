@@ -188,6 +188,122 @@ describe('packed rows stay sunk across a regeneration', () => {
   })
 })
 
+describe('resetting packing progress', () => {
+  beforeEach(() => localStorage.clear())
+
+  const allBoxes = () =>
+    [...document.querySelectorAll('.checkbox-container input[type="checkbox"]')]
+
+  it('unticks every item', () => {
+    const { state } = build()
+    state.generateList()
+    tick('Toothbrush')
+    tick('Deodorant')
+    expect(checkedKeys()).toHaveLength(2)
+
+    state.resetProgress()
+    expect(checkedKeys()).toEqual([])
+    expect(allBoxes().every(cb => !cb.checked)).toBe(true)
+  })
+
+  it('keeps the generated list itself', () => {
+    const { state } = build()
+    state.generateList()
+    const before = allBoxes().map(cb => cb.dataset.itemKey)
+    tick('Toothbrush')
+
+    state.resetProgress()
+    expect(allBoxes().map(cb => cb.dataset.itemKey)).toEqual(before)
+  })
+
+  it('keeps the trip settings', () => {
+    const { state } = build()
+    document.getElementById('nights').value = '9'
+    document.getElementById('gym').checked = true
+    state.generateList()
+    tick('Toothbrush')
+
+    state.resetProgress()
+    expect(document.getElementById('nights').value).toBe('9')
+    expect(document.getElementById('gym').checked).toBe(true)
+  })
+
+  it('keeps custom items', () => {
+    const { custom, state } = build()
+    custom.addItem('Dog lead', 1, 'misc')
+    state.generateList()
+    tick('Toothbrush')
+
+    state.resetProgress()
+    expect(custom.getAll().map(i => i.name)).toContain('Dog lead')
+  })
+
+  it('returns sunk rows to generated order', () => {
+    const { state } = build()
+    state.generateList()
+    const key = tick('Toothbrush')
+    state.uiManager.reorderPackedItems()
+
+    const list = document
+      .querySelector(`[data-category="${key.split(':')[0]}"] input[type="checkbox"]`)
+      .closest('.items-list')
+    const rows = () => [...list.children].map(r => r.querySelector('input').dataset.itemKey)
+    expect(rows().at(-1)).toBe(key)
+
+    state.resetProgress()
+    const order = rows()
+    expect(order.at(-1)).not.toBe(key)
+    // Back in the order the generator emitted them.
+    expect(order).toEqual([...order].sort(
+      (a, b) => Number(
+        list.querySelector(`[data-item-key="${CSS.escape(a)}"]`).closest('.packing-item').dataset.order
+      ) - Number(
+        list.querySelector(`[data-item-key="${CSS.escape(b)}"]`).closest('.packing-item').dataset.order
+      )
+    ))
+  })
+
+  it('reopens a category that had auto-collapsed on completion', () => {
+    const { state } = build()
+    state.generateList()
+
+    // Finish one whole category.
+    const section = document.querySelector('.packing-category')
+    const boxes = [...section.querySelectorAll('input[type="checkbox"]')]
+    boxes.forEach(cb => { cb.checked = true })
+    state.uiManager.updatePackedCount()
+    expect(section.classList.contains('is-collapsed')).toBe(true)
+
+    state.resetProgress()
+    expect(section.classList.contains('is-collapsed')).toBe(false)
+    expect(section.querySelector('.category-toggle').getAttribute('aria-expanded')).toBe('true')
+  })
+
+  it('persists the cleared progress', () => {
+    const { state } = build()
+    state.generateList()
+    tick('Toothbrush')
+
+    // save() is debounced, so assert the call rather than the storage write:
+    // without it the cleared state would be lost on the next reload.
+    const save = vi.spyOn(state, 'save')
+    state.resetProgress()
+
+    expect(save).toHaveBeenCalled()
+    expect(state.getCheckedKeys()).toEqual([])
+  })
+
+  it('is harmless when nothing is packed', () => {
+    const { state } = build()
+    state.generateList()
+    const before = allBoxes().length
+
+    expect(() => state.resetProgress()).not.toThrow()
+    expect(checkedKeys()).toEqual([])
+    expect(allBoxes()).toHaveLength(before)
+  })
+})
+
 describe('identity-keyed persistence', () => {
   beforeEach(() => localStorage.clear())
 
