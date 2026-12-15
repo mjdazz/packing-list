@@ -4,6 +4,33 @@ All notable changes to the Smart Packing List Generator project.
 
 ## [Unreleased]
 
+### 🐛 Fixed
+
+- **The ❄️ icon was deleted from the "Cold" weather option.** `setLanguage()` scraped the
+  emoji prefix off each `<option>` with a regex covering `U+1F300–U+1F9FF` and
+  `U+2600–U+26FF`. `❄` is **U+2744** (Dingbats), outside both ranges, so it matched
+  nothing and the option was rewritten without it. `initLanguage()` runs on
+  `DOMContentLoaded`, so the icon was already gone on first paint, and switching back
+  never restored it. Option icons now live in the translation strings — the same
+  convention the `.i18n` elements already used — and the regex is gone.
+- **The Templates panel stayed English.** `data-key="templates"`, `"saveTemplate"` and
+  `"savedTemplates"` had no entries in either translation table, so the lookup guard
+  skipped them silently. Added.
+- **The Generate button was never translated.** A `generateButton` string existed in both
+  tables but `#generateBtn` carried no `.i18n` class. Wired up, along with the Print,
+  Save and "+ Add" buttons.
+- **The `<button>` branch of `setLanguage()` was inert**, setting `.value` (a
+  form-submission value) instead of the rendered label. Split from the
+  `<input type=submit>` branch, which does use `.value`.
+- **`aria-hidden` on the language toggle was inverted after a switch** — it was hardcoded
+  in the markup while only the `hidden` class was toggled. Both now move together.
+- The custom-item category dropdown was permanently English and offered only 6 of the 10
+  categories; it is now translated and covers all of them.
+- Generated and screen-reader content is translated: the per-item "Pack …" labels, the
+  progress bar label, the `aria-live` announcement, the custom-item and template list
+  buttons, and the confirm/prompt dialogs. A German user previously got an English-only
+  live region.
+
 ### 🔄 Changed
 
 - **TailwindCSS now compiles as part of the Vite build** via `@tailwindcss/vite`, instead

@@ -103,9 +103,9 @@ export const translations = {
         hdmiCable: 'HDMI cable',
 
         // Weather options
-        weatherWarm: 'Warm',
-        weatherMedium: 'Medium',
-        weatherCold: 'Cold',
+        weatherWarm: '☀️ Warm',
+        weatherMedium: '🌤️ Medium',
+        weatherCold: '❄️ Cold',
 
         // Categories
         categoryClothing: 'Clothing',
@@ -125,8 +125,34 @@ export const translations = {
         accommodationMountainCabin: 'Mountain Cabin',
         accommodationHolidayHome: 'Holiday Home',
 
+        // Templates
+        templates: '💾 Templates',
+        saveTemplate: 'Save Current Settings',
+        savedTemplates: 'Saved Templates',
+        saveButton: 'Save',
+        loadButton: '📂 Load',
+        deleteButton: '🗑️ Delete',
+        noSavedTemplates: 'No saved templates',
+        printButton: '🖨️ Print',
+
         // Custom items
-        customItems: '✏️ Custom Items'
+        customItems: '✏️ Custom Items',
+        addItemButton: '+ Add',
+        editButton: 'Edit',
+        deleteItemButton: 'Delete',
+        noCustomItems: 'No custom items yet',
+        confirmDeleteItem: 'Delete this custom item?',
+        confirmDeleteTemplate: 'Delete this template?',
+        editItemPrompt: 'Edit item name:',
+
+        // Screen reader strings
+        srPackItem: 'Pack',
+        srPackingProgress: 'Packing progress',
+        srItemsPacked: 'items packed',
+        srEditItem: 'Edit',
+        srDeleteItem: 'Delete',
+        srLoadTemplate: 'Load template',
+        srDeleteTemplate: 'Delete template'
     },
     de: {
         title: 'Intelligente Packliste',
@@ -231,9 +257,9 @@ export const translations = {
         hdmiCable: 'HDMI-Kabel',
 
         // Weather options
-        weatherWarm: 'Warm',
-        weatherMedium: 'Mittel',
-        weatherCold: 'Kalt',
+        weatherWarm: '☀️ Warm',
+        weatherMedium: '🌤️ Mittel',
+        weatherCold: '❄️ Kalt',
 
         // Categories
         categoryClothing: 'Kleidung',
@@ -253,10 +279,47 @@ export const translations = {
         accommodationMountainCabin: 'Berghütte',
         accommodationHolidayHome: 'Ferienwohnung',
 
+        // Templates
+        templates: '💾 Vorlagen',
+        saveTemplate: 'Aktuelle Einstellungen speichern',
+        savedTemplates: 'Gespeicherte Vorlagen',
+        saveButton: 'Speichern',
+        loadButton: '📂 Laden',
+        deleteButton: '🗑️ Löschen',
+        noSavedTemplates: 'Keine gespeicherten Vorlagen',
+        printButton: '🖨️ Drucken',
+
         // Custom items
-        customItems: '✏️ Eigene Gegenstände'
+        customItems: '✏️ Eigene Gegenstände',
+        addItemButton: '+ Hinzufügen',
+        editButton: 'Bearbeiten',
+        deleteItemButton: 'Löschen',
+        noCustomItems: 'Noch keine eigenen Gegenstände',
+        confirmDeleteItem: 'Diesen eigenen Gegenstand löschen?',
+        confirmDeleteTemplate: 'Diese Vorlage löschen?',
+        editItemPrompt: 'Name des Gegenstands bearbeiten:',
+
+        // Screen reader strings
+        srPackItem: 'Einpacken',
+        srPackingProgress: 'Packfortschritt',
+        srItemsPacked: 'Gegenstände eingepackt',
+        srEditItem: 'Bearbeiten',
+        srDeleteItem: 'Löschen',
+        srLoadTemplate: 'Vorlage laden',
+        srDeleteTemplate: 'Vorlage löschen'
     }
 };
+
+// Current language, for modules that render strings outside the .i18n sweep.
+export function currentLang() {
+    return document.documentElement.lang || 'en';
+}
+
+// Translate a key in the current (or given) language, falling back to the key's
+// English value and then to the key itself.
+export function t(key, lang = currentLang()) {
+    return translations[lang]?.[key] ?? translations.en?.[key] ?? key;
+}
 
 // Function to set the language
 export function setLanguage(lang) {
@@ -273,13 +336,13 @@ export function setLanguage(lang) {
         const enSpan = languageToggle.querySelector('.en');
         const deSpan = languageToggle.querySelector('.de');
 
-        if (lang === 'de') {
-            enSpan.classList.add('hidden');
-            deSpan.classList.remove('hidden');
-        } else {
-            enSpan.classList.remove('hidden');
-            deSpan.classList.add('hidden');
-        }
+        const showDe = lang === 'de';
+        enSpan.classList.toggle('hidden', showDe);
+        deSpan.classList.toggle('hidden', !showDe);
+        // Keep aria-hidden in step with visibility; these were hardcoded in the
+        // markup and previously ended up inverted after a switch.
+        enSpan.setAttribute('aria-hidden', String(showDe));
+        deSpan.setAttribute('aria-hidden', String(!showDe));
     }
 
     // Update all translatable elements
@@ -310,13 +373,9 @@ export function setLanguage(lang) {
         options.forEach(option => {
             const key = option.getAttribute('data-i18n');
             if (key && translations[lang] && translations[lang][key]) {
-                // Extract emoji prefix if present
-                const text = option.textContent;
-                const emojiMatch = text.match(/^([\u{1F300}-\u{1F9FF}][\u{FE00}-\u{FE0F}]?|[\u{2600}-\u{26FF}][\u{FE00}-\u{FE0F}]?)\s*/u);
-                const emoji = emojiMatch ? emojiMatch[0] : '';
-
-                // Update option text with emoji + translation
-                option.textContent = emoji + translations[lang][key];
+                // Icons are part of the translation strings, not scraped from the
+                // DOM: the old regex missed ❄️ (U+2744, Dingbats) and deleted it.
+                option.textContent = translations[lang][key];
             }
         });
     });

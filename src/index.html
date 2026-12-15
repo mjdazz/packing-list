@@ -197,7 +197,8 @@
                     </div>
 
                     <button id="generateBtn"
-                        class="w-full bg-gradient-to-r from-red-600 to-red-800 text-white py-3 px-4 rounded-lg hover:from-red-700 hover:to-red-900 transition duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-md">
+                        class="w-full bg-gradient-to-r from-red-600 to-red-800 text-white py-3 px-4 rounded-lg hover:from-red-700 hover:to-red-900 transition duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-md i18n"
+                        data-key="generateButton">
                         ✨ Generate Packing List ✨
                     </button>
                 </div>
@@ -222,7 +223,7 @@
                                 class="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                 aria-label="Save template"
                             >
-                                Save
+                                <span class="i18n" data-key="saveButton">Save</span>
                             </button>
                         </div>
                     </div>
@@ -247,7 +248,7 @@
                             class="text-xs px-2 py-1 bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500"
                             aria-label="Print packing list"
                         >
-                            🖨️ Print
+                            <span class="i18n" data-key="printButton">🖨️ Print</span>
                         </button>
                         <div class="text-sm text-gray-500">
                             <span id="packedCount">0</span> <span id="packedStatusText" class="i18n" data-key="of">of</span> <span
@@ -301,19 +302,23 @@
                             class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
                             aria-label="Category"
                         >
-                            <option value="misc">Miscellaneous</option>
-                            <option value="clothing">Clothing</option>
-                            <option value="personal">Personal Care</option>
-                            <option value="electronics">Electronics</option>
-                            <option value="beach">Beach</option>
-                            <option value="hiking">Hiking</option>
+                            <option value="misc" data-i18n="categoryMisc">Miscellaneous</option>
+                            <option value="clothing" data-i18n="categoryClothing">Clothing</option>
+                            <option value="personal" data-i18n="categoryPersonal">Personal Care</option>
+                            <option value="electronics" data-i18n="categoryElectronics">Electronics</option>
+                            <option value="beach" data-i18n="categoryBeach">Beach</option>
+                            <option value="sauna" data-i18n="categorySauna">Sauna</option>
+                            <option value="hiking" data-i18n="categoryHiking">Hiking</option>
+                            <option value="climbing" data-i18n="categoryClimbing">Climbing</option>
+                            <option value="travel" data-i18n="categoryTravel">Travel</option>
+                            <option value="accommodation" data-i18n="categoryAccommodation">Accommodation</option>
                         </select>
                         <button
                             type="submit"
                             class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500"
                             aria-label="Add custom item"
                         >
-                            + Add
+                            <span class="i18n" data-key="addItemButton">+ Add</span>
                         </button>
                     </form>
 

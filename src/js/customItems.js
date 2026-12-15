@@ -1,5 +1,6 @@
 // Custom items management
 import { escapeHtml } from './escapeHtml.js';
+import { t } from './i18n.js';
 
 export class CustomItemsManager {
   constructor() {
@@ -65,7 +66,8 @@ export class CustomItemsManager {
     if (!container) return;
 
     if (!this.customItems.length) {
-      container.innerHTML = '<p class="text-sm text-gray-500 italic">No custom items yet</p>';
+      container.innerHTML =
+        `<p class="text-sm text-gray-500 italic">${escapeHtml(t('noCustomItems'))}</p>`;
       return;
     }
 
@@ -80,16 +82,16 @@ export class CustomItemsManager {
           <button
             class="edit-custom-item text-sm text-blue-600 hover:text-blue-800 focus:outline-none focus:underline"
             data-id="${escapeHtml(item.id)}"
-            aria-label="Edit ${escapeHtml(item.name)}"
+            aria-label="${escapeHtml(t('srEditItem'))} ${escapeHtml(item.name)}"
           >
-            Edit
+            ${escapeHtml(t('editButton'))}
           </button>
           <button
             class="delete-custom-item text-sm text-red-600 hover:text-red-800 focus:outline-none focus:underline"
             data-id="${escapeHtml(item.id)}"
-            aria-label="Delete ${escapeHtml(item.name)}"
+            aria-label="${escapeHtml(t('srDeleteItem'))} ${escapeHtml(item.name)}"
           >
-            Delete
+            ${escapeHtml(t('deleteItemButton'))}
           </button>
         </div>
       </div>
@@ -128,7 +130,7 @@ export class CustomItemsManager {
     document.querySelectorAll('.delete-custom-item').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const id = e.target.dataset.id;
-        if (confirm('Delete this custom item?')) {
+        if (confirm(t('confirmDeleteItem'))) {
           this.deleteItem(id);
 
           // Regenerate list
@@ -145,7 +147,7 @@ export class CustomItemsManager {
         const item = this.customItems.find(i => i.id === id);
         if (item) {
           // Simple inline edit - could be enhanced with modal
-          const newName = prompt('Edit item name:', item.name);
+          const newName = prompt(t('editItemPrompt'), item.name);
           if (newName && newName.trim()) {
             this.editItem(id, { name: newName.trim() });
 
