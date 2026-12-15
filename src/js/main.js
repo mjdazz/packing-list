@@ -4,7 +4,6 @@ import { UIManager } from './ui.js';
 import { StateManager } from './state.js';
 import { CustomItemsManager } from './customItems.js';
 import { TemplateManager } from './templates.js';
-import { setupExport } from './export.js';
 
 // Global app state
 window.appState = {
@@ -26,9 +25,6 @@ document.addEventListener('DOMContentLoaded', function () {
   // Initialize Template Manager
   window.appState.templateManager = new TemplateManager();
   window.appState.templateManager.init();
-
-  // Initialize Export/Print functionality
-  setupExport();
 
   // Initialize UI Manager
   window.appState.uiManager = new UIManager();
